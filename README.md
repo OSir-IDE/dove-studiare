@@ -72,7 +72,7 @@ In `domande/` ci sono 10 domande in ordine di difficoltà, una per file. Si scri
 - **`borse`** riguarda solo le borse regionali per i corsi di laurea, non quelle pagate dagli atenei.
 - **`affitti` non è il prezzo di una stanza.** Sono case affittate per intero, con contratti registrati nel 2025. La pagina mostra il canone medio di 20 m²: la parte di chi divide in quattro una casa da 80 m², spese escluse.
 - **`trasporti`** misura quanto servizio c'è, non la puntualità, ed esclude i treni. Riguarda solo i capoluoghi: per Cosenza e Salerno non comprende Rende e Fisciano, per Urbino manca.
-- **`esoneri`** conta chi non paga nulla; chi ha solo uno sconto non c'è.
+- **`esoneri`** conta chi non paga nulla; chi ha solo uno sconto non c'è. Comprende chi ha la borsa (circa 4 su 10 negli atenei statali): `esoneri` e `borse` non vanno sommati.
 - **`tasse`** è una media: non dice quanto paga una persona con un certo reddito.
 
 ## Fonti

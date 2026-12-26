@@ -142,5 +142,14 @@ def test_la_pagina_pubblicata_e_aggiornata(dati):
     assert crea_pagina.PAGINA.read_text(encoding="utf-8") == crea_pagina.crea(dati), "esegui crea_pagina.py"
 
 
+def test_quattro_esonerati_su_dieci_hanno_la_borsa(con):
+    statali = {c for c, g in con.execute("select codice, gestione from atenei").fetchall() if g == "statale"}
+    righe = [(r["DESCRIZIONE_ESONERO_TOTALE"], int(r["ESONERO_TOTALE_LAUREA"])) for r in csv.DictReader(
+        costruisci.testo(costruisci.ORIGINALI / "esoneri.csv").splitlines(), delimiter=";")
+        if r["COD_ATENEO"] in statali and r["ESONERO_TOTALE_LAUREA"].strip().isdigit()]
+    con_borsa = sum(n for tipo, n in righe if tipo.startswith("Beneficiari") or "e Beneficiari" in tipo)
+    assert .35 < con_borsa / sum(n for _, n in righe) < .45
+
+
 def test_un_nome_non_puo_chiudere_lo_script(dati):
     assert "</script><b>" not in crea_pagina.crea({**dati, "DATI": [{"nome": "</script><b>"}]})

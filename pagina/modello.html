@@ -235,6 +235,7 @@ main { padding-top: 12vh; }
     <div><dt>«Da fuori» non vuol dire fuorisede</dt><dd>Sappiamo dove uno studente ha la residenza, non dove vive. Nel conto ci sono anche i pendolari e chi viene dall'estero.</dd></div>
     <div><dt>I posti letto non sono tutti</dt><dd>Contiamo quelli degli enti regionali per il diritto allo studio e dei collegi universitari, al 1° novembre 2025. Mancano le residenze degli atenei e quelle private.</dd></div>
     <div><dt>La tassa è una media</dt><dd>Riguarda tutti gli iscritti ai corsi di laurea nel 2024/2025, compreso chi non paga. Quanto pagheresti tu dipende dal tuo ISEE.</dd></div>
+    <div><dt>Borsa e tasse zero sono due aiuti diversi</dt><dd>La borsa è un aiuto per vivere: si chiede con un bando regionale. L'esonero toglie solo le tasse universitarie. Chi ha la borsa di norma non paga nemmeno le tasse e sta in entrambi i numeri: negli atenei statali circa 4 esonerati su 10 hanno anche la borsa.</dd></div>
     <div><dt>Le borse sono una stima</dt><dd>Il Ministero le conta per ateneo, non per città. Se un ateneo ha più sedi usiamo la stessa quota per tutte. Sono solo borse regionali, del 2024/2025.</dd></div>
     <div><dt>L'affitto non è il prezzo di una stanza</dt><dd>È il canone medio al m² delle case affittate per intero con un contratto registrato nel 2025, moltiplicato per 20 m²: la parte di chi divide in quattro una casa da 80 m². Una stanza singola negli annunci costa di solito di più, e le spese sono escluse. Serve a confrontare le città, non a fare il bilancio.</dd></div>
     <div><dt>In quali comuni</dt><dd>Affitti e trasporti sono del capoluogo, non di tutta la provincia. Per gli affitti contiamo Rende con Cosenza, Fisciano e Baronissi con Salerno, Urbino al posto di Pesaro, Forlì insieme a Cesena.</dd></div>
@@ -271,11 +272,11 @@ const NUMERI = {
   tassa_statali: { nome: "Tassa media", colonna: "Tassa media, atenei statali", scrivi: v => intero.format(v) + " €", verso: 1, cima: "dalla meno cara",
     spiega: "Euro all'anno negli atenei statali, media di tutti gli iscritti compreso chi non paga. Gli atenei non statali sono nel faccia a faccia." },
   esonerati_ogni_100: { nome: "Chi non paga", colonna: "Non pagano tasse, su 100", scrivi: v => decimale.format(v), verso: -1, cima: "da chi ne ha di più",
-    spiega: "Quanti iscritti su 100 sono esonerati del tutto dalle tasse negli atenei statali, per reddito, borsa o altri motivi." },
+    spiega: "Zero tasse universitarie: quanti iscritti su 100 negli atenei statali, per reddito o altri motivi. Comprende chi ha la borsa, quindi non va sommato alle borse." },
   posti_ogni_100: { nome: "Posti letto", colonna: "Posti letto ogni 100 da fuori", scrivi: v => decimale.format(v), verso: -1, cima: "da chi ne ha di più",
     spiega: "Posti letto di enti regionali e collegi ogni 100 studenti che risiedono in un'altra provincia, pendolari compresi." },
   borse_ogni_100: { nome: "Borse di studio", colonna: "Borse ogni 100 iscritti", scrivi: v => decimale.format(v), verso: -1, cima: "da chi ne ha di più",
-    spiega: "Borse regionali concesse ogni 100 iscritti. È una stima: il Ministero le conta per ateneo, non per città." },
+    spiega: "Un aiuto per vivere, dato dalla Regione con un bando: borse concesse ogni 100 iscritti. È una stima, perché il Ministero le conta per ateneo e non per città." },
   trasporti: { nome: "Autobus e metro", colonna: "Bus e metro, posti-km a testa", scrivi: v => intero.format(v), verso: -1, cima: "da chi ne ha di più",
     spiega: "Posti offerti da autobus, tram e metro per i chilometri percorsi in un anno, per abitante del capoluogo. Più è alto, più servizio c'è." },
   quota_da_fuori: { nome: "Studenti da fuori", colonna: "Studenti da fuori provincia", scrivi: v => decimale.format(v) + "%", verso: -1, cima: "dalla quota più alta",
