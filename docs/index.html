@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dove studiare: 41 città universitarie a confronto</title>
+<meta name="description" content="Affitti, tasse, borse di studio, posti letto e trasporti in 41 province universitarie italiane, da dati pubblici ufficiali.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://osir-ide.github.io/dove-studiare/">
+<meta property="og:title" content="Dove studiare: 41 città universitarie a confronto">
+<meta property="og:description" content="Affitti, tasse, borse di studio, posti letto e trasporti in 41 province universitarie italiane, da dati pubblici ufficiali.">
+<meta property="og:image" content="https://osir-ide.github.io/dove-studiare/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="L'Italia vista dall'alto all'alba, con le scie degli studenti che si spostano fra le province.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1338'/%3E%3Cpath d='M6 24Q12 6 25 9' fill='none' stroke='%23ff9a76' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='25' cy='9' r='4' fill='%23ffe14d'/%3E%3C/svg%3E">
+<style>
+:root {
+  color-scheme: dark;
+  --fondo: #0d1338; --testo: #f2f3ff; --tenue: #b3b9e2; --linea: #2c3570;
+  --luce: #ff9a76; --vuoto: #2b346e; --evid: #ffe14d; --su-evid: #0d1338; --fascia: #19204f;
+  --scorri: cubic-bezier(0.32, 0.72, 0, 1); --esci: cubic-bezier(0.23, 1, 0.32, 1);
+  --titoli: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif;
+}
+* { box-sizing: border-box; }
+/* Il posto della barra di scorrimento resta riservato: aprendo il confronto la pagina non salta. */
+html { scrollbar-gutter: stable; scroll-padding-bottom: 8rem; }
+html:has(dialog[open]) { overflow: hidden; }
+body { margin: 0; background: #070b2a; color: var(--testo); font: 1rem/1.5 system-ui, "Segoe UI", sans-serif; }
+/* La scena sta ferma dietro la pagina; i contenuti ci scorrono sopra */
+#scena { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+.apertura, main, footer { position: relative; pointer-events: none; }
+.apertura > *, main > *, footer > * { pointer-events: auto; }
+.largo { padding-inline: 1.5rem; }
+.pannello { background: var(--fondo); border: 1px solid var(--linea); border-radius: 14px; box-shadow: 0 24px 80px rgb(3 5 25 / .55); }
+h1, h2, h3, .cifra { font-family: var(--titoli); line-height: 1.1; text-wrap: balance; margin: 0; }
+p { margin: 0; max-width: 68ch; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.salta { position: absolute; left: 1rem; top: .5rem; z-index: 5; padding: .6rem 1rem; background: var(--luce); color: var(--fondo); }
+.salta:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+
+.apertura { min-height: 100svh; padding: clamp(3.5rem, 13vh, 8rem) clamp(1.25rem, 5vw, 5rem) 3rem; pointer-events: none; }
+.apertura > div { max-width: 40rem; pointer-events: none; }
+.apertura a, .apertura button { pointer-events: auto; }
+h1 { font-size: clamp(3.2rem, 8.6vw, 7.5rem); line-height: .95; letter-spacing: -.02em; }
+.apertura p { margin-top: 1.5rem; font-size: clamp(1.1rem, 1.5vw, 1.3rem); max-width: 32ch; text-shadow: 0 1px 12px rgb(5 8 34 / .9); }
+.vai { display: inline-block; margin-top: 2rem; padding: .85rem 1.5rem; background: var(--evid); color: var(--su-evid); font-weight: 650; text-decoration: none; border-radius: 8px; transition: transform 140ms var(--esci); }
+.vai:active { transform: scale(.97); }
+.chiave { position: absolute; left: clamp(1.25rem, 5vw, 5rem); bottom: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; font-size: .95rem; }
+.apertura .chiave p { margin: 0; font-size: inherit; max-width: 46ch; }
+.chiave button { background: rgb(13 19 56 / .75); border-color: #7f89c9; }
+
+/* Cento studenti, e quanti trovano un letto */
+.cento { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; max-width: 9.5rem; }
+.cento i { aspect-ratio: 1; border-radius: 2px; background: var(--vuoto); }
+.cento i.si { background: var(--luce); }
+
+/* Scelta del numero */
+.confronto h2 { scroll-margin-top: 3rem; }
+.confronto { padding-block: clamp(1.25rem, 3vw, 2rem); }
+.comandi h2 { font-size: 1.6rem; }
+fieldset { border: 0; padding: 0; margin: 1rem 0 0; min-width: 0; }
+legend { padding: 0; margin-bottom: .5rem; color: var(--tenue); }
+/* Otto caselle uguali, sette numeri e il pulsante per invertire: il fondo colorato scivola dall'una all'altra */
+.voci { --colonne: 4; border: 1px solid var(--linea); position: relative; display: grid; grid-template-columns: repeat(var(--colonne), 1fr); grid-auto-rows: 1fr; max-width: 44rem; background: var(--fascia); border-radius: 8px; }
+.cursore { position: absolute; top: 0; left: 0; width: calc(100% / var(--colonne)); height: calc(100% * var(--colonne) / 8); border-radius: 8px; background: var(--luce);
+  transform: translate(calc(100% * var(--lato4)), calc(100% * var(--piano4))); transition: transform 350ms var(--scorri); }
+.voce { position: relative; display: grid; }
+.voce input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.voci button { position: relative; border: 0; border-radius: 8px; padding: .5rem; font-size: .95rem; color: var(--tenue); text-decoration: underline; text-underline-offset: .2em; }
+.voce span { display: grid; place-content: center; padding: .75rem .4rem; text-align: center; border-radius: 8px; transition: color 200ms ease; }
+.voce input:checked + span { color: var(--fondo); }
+.voce input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
+.spiega { margin-block: 1rem; min-height: 3em; color: var(--tenue); }
+button { font: inherit; color: inherit; background: none; border: 1px solid var(--linea); border-radius: 6px; padding: .55rem 1rem; min-height: 2.75rem; cursor: pointer; transition: transform 140ms var(--esci), border-color 140ms ease; }
+button:active { transform: scale(.97); }
+
+/* Classifica */
+/* Righe a griglia: così si possono spostare con transform in tutti i browser. I ruoli ARIA tengono la tabella leggibile. */
+table, thead, tbody { display: block; }
+table { font-variant-numeric: tabular-nums; }
+tbody { overflow-anchor: none; }
+tr { display: grid; grid-template-columns: 9.5rem 1fr repeat(4, 5.1rem); column-gap: .9rem; align-items: center; background: var(--fondo); border-bottom: 1px solid var(--linea); }
+tbody tr { position: relative; }
+tr:has(input:checked) { z-index: 1; }
+th, td { padding: 0; text-align: right; font-weight: 400; }
+th:first-child { text-align: left; }
+thead { position: sticky; top: 0; z-index: 2; background: var(--fondo); }
+thead tr { padding-block: .6rem; align-items: end; font-size: .875rem; line-height: 1.25; color: var(--tenue); }
+.attiva { font-weight: 650; color: var(--testo); }
+tbody .altra { color: var(--tenue); }
+.barra { height: 12px; overflow: hidden; border-radius: 0 4px 4px 0; }
+.barra i { display: block; height: 100%; background: var(--luce); border-radius: 0 4px 4px 0; transform: translateX(-100%); transition: transform 500ms var(--scorri); }
+.nome { display: flex; align-items: center; gap: .7rem; min-height: 2.75rem; cursor: pointer; }
+.nome input { appearance: none; width: 1.25rem; height: 1.25rem; margin: 0; flex: none; display: grid; place-items: center; border: 1.5px solid #8f99d8; border-radius: 4px; }
+.nome input::before { content: ""; width: .75rem; height: .75rem; clip-path: polygon(14% 44%, 0 60%, 38% 95%, 100% 18%, 85% 5%, 37% 65%); }
+.nome input:checked { background: var(--evid); border-color: var(--evid); }
+.nome input:checked::before { background: var(--su-evid); }
+/* Evidenziatore: il tratto parte da sinistra */
+.nome span { position: relative; isolation: isolate; padding: .05rem .3rem; margin-left: -.3rem; transition: color 200ms ease; }
+.nome span::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--evid); transform: scaleX(0); transform-origin: left; transition: transform 240ms var(--esci); }
+.nome input:checked + span { color: var(--su-evid); }
+.nome input:checked + span::before { transform: none; }
+
+/* Vassoio con le città evidenziate */
+.vassoio { position: fixed; inset: auto 0 0; z-index: 3; background: var(--evid); color: var(--su-evid); transition: transform 350ms var(--scorri), visibility 350ms; }
+.vassoio[inert] { transform: translateY(100%); visibility: hidden; }
+.vassoio .largo { max-width: 68rem; margin-inline: auto; display: flex; align-items: center; gap: .75rem 1rem; padding-block: .75rem; }
+.vassoio p { flex: 1; max-width: none; line-height: 1.3; }
+.vassoio button, .testa button { border-color: currentColor; }
+.vassoio .principale { background: var(--su-evid); color: #fff; font-weight: 650; }
+.vassoio button:disabled { opacity: .55; cursor: not-allowed; }
+.vassoio :focus-visible, .testa :focus-visible { outline-color: var(--su-evid); }
+
+/* Faccia a faccia: il foglio sale dal vassoio e la sua testata ne continua il giallo */
+dialog { position: fixed; inset: auto 0 0; width: min(68rem, 100%); max-width: 100%; max-height: 92dvh; margin: 0 auto; border: 0; padding: 0; overflow: auto; overscroll-behavior: contain; background: var(--fondo); color: var(--testo);
+  transform: translateY(100%); transition: transform 450ms var(--scorri), opacity 200ms ease, display 450ms allow-discrete, overlay 450ms allow-discrete; }
+dialog[open] { transform: none; }
+dialog:not([open]) { pointer-events: none; }
+dialog::backdrop { background: rgb(5 8 30 / .72); opacity: 0; transition: opacity 300ms ease, display 450ms allow-discrete, overlay 450ms allow-discrete; }
+dialog[open]::backdrop { opacity: 1; }
+@starting-style {
+  dialog[open] { transform: translateY(100%); }
+  dialog[open]::backdrop { opacity: 0; }
+}
+.testa { position: sticky; top: 0; z-index: 1; background: var(--evid); color: var(--su-evid); padding: .75rem 1.25rem 1rem; }
+.testa > div:first-child { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .5rem; }
+.testa h2 { font: inherit; }
+.colonne { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 1.25rem; }
+.citta { font: clamp(1.15rem, 4.5vw, 1.8rem)/1.1 var(--titoli); overflow-wrap: anywhere; }
+.corpo { padding: 0 1.25rem 1.5rem; }
+.riga { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: .25rem 1.25rem; padding-block: 1.1rem; }
+.riga + .riga { border-top: 1px solid var(--linea); }
+.riga h3 { grid-column: 1 / -1; font: inherit; color: var(--tenue); margin-bottom: .25rem; }
+.cifra { font-size: clamp(1.6rem, 6vw, 2.4rem); font-variant-numeric: tabular-nums; }
+.posto { font-size: .9rem; line-height: 1.35; color: var(--tenue); }
+.riga .cento { margin-block: .5rem .75rem; }
+.atenei { list-style: none; margin: 0; padding: 0; font-size: .95rem; line-height: 1.35; }
+.atenei li { margin-bottom: .7rem; overflow-wrap: anywhere; }
+.atenei small { display: block; font-size: .875rem; color: var(--tenue); }
+
+.note { margin-block: 2rem 8rem; padding-block: 2rem; }
+main { padding-top: 12vh; }
+.confronto, .note { width: min(47rem, 100% - 1.5rem); margin-inline: auto; }
+.note h2 { font-size: 1.6rem; }
+.note dl { margin: 1.25rem 0; display: grid; gap: 1rem 3rem; }
+.note dt { font-weight: 650; }
+.note dd { margin: .15rem 0 0; color: var(--tenue); max-width: 60ch; }
+.note a { color: var(--luce); }
+.nascosto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[hidden], .fuori { display: none !important; }
+
+@media (min-width: 48rem) {
+  .note dl { grid-template-columns: 1fr 1fr; }
+}
+/* Sul computer la classifica sta a sinistra e la mappa resta visibile accanto */
+@media (min-width: 68.75rem) { .confronto, .note { margin-inline: 2.5rem auto; } }
+@media (max-width: 47.99rem) {
+  .confronto, .note { padding-inline: 1rem; }
+  .apertura { padding-top: 3.25rem; }
+  .chiave { left: 0; right: 0; bottom: 0; padding: 3rem 1.25rem 1.25rem; background: linear-gradient(transparent, #070b2a 2.75rem); }
+  .altra { display: none; }
+  tr { grid-template-columns: minmax(0, 9.5rem) 1fr 4.4rem; column-gap: .75rem; }
+  thead tr { grid-template-columns: 1fr auto; }
+  thead .per-barra { display: none; }
+  .voci { --colonne: 2; }
+  .cursore { transform: translate(calc(100% * var(--lato2)), calc(100% * var(--piano2))); }
+  .vassoio .largo { flex-wrap: wrap; }
+  .vassoio p { flex-basis: 100%; }
+  .vassoio .principale { flex: 1; }
+  .riga, .colonne { column-gap: .75rem; }
+}
+@media (hover: hover) and (pointer: fine) {
+  tbody tr:hover { background: var(--fascia); }
+  button:hover { border-color: var(--luce); }
+}
+/* Chi ha chiesto meno movimento vede solo dissolvenze */
+@media (prefers-reduced-motion: reduce) {
+  .cursore, .barra i, .nome span::before, .vassoio, .vai, button { transition: none; }
+  button:active, .vai:active { transform: none; }
+  dialog { transform: none; opacity: 0; transition: opacity 200ms ease, display 200ms allow-discrete, overlay 200ms allow-discrete; }
+  dialog[open] { opacity: 1; }
+  @starting-style { dialog[open] { transform: none; opacity: 0; } }
+}
+/* Contrasto elevato di Windows: i colori portano un dato, quindi restano */
+@media (forced-colors: active) {
+  .barra i, .cento i, .cursore, .nome span::before, .nome input { forced-color-adjust: none; }
+  .voce input:checked + span { forced-color-adjust: none; }
+  .vassoio, dialog { border-top: 2px solid; }
+}
+</style>
+</head>
+<body>
+<a class="salta" href="#titolo-classifica">Vai al confronto</a>
+<canvas id="scena" aria-hidden="true"></canvas>
+<header class="apertura">
+  <div>
+    <h1>Dove studiare fuori casa</h1>
+    <p>Affitti, tasse, borse e posti letto in 41 province italiane, da dati pubblici ufficiali.</p>
+    <a class="vai" href="#titolo-classifica">Confronta le città</a>
+  </div>
+  <div class="chiave">
+    <p>Ogni scia sono circa 600 studenti iscritti in una provincia diversa da quella di residenza.</p>
+    <button type="button" id="pausa">Ferma lo sfondo</button>
+  </div>
+</header>
+
+<main>
+  <section class="largo pannello confronto" aria-labelledby="titolo-classifica">
+    <h2 id="titolo-classifica" tabindex="-1">Confronta le città</h2>
+    <fieldset><legend>Metti in ordine per</legend><div class="voci" id="scelte"><div class="cursore"></div><button type="button" id="inverti">Inverti l'ordine</button></div></fieldset>
+    <p class="spiega" id="spiega"></p>
+    <p class="nascosto" id="annuncio" role="status"></p>
+    <table role="table" aria-label="Le 41 province con almeno 5.000 studenti da fuori">
+      <thead role="rowgroup"><tr role="row" id="intestazione"></tr></thead>
+      <tbody role="rowgroup" id="righe"></tbody>
+    </table>
+    <noscript><p>Per vedere il confronto serve JavaScript.</p></noscript>
+  </section>
+  <div class="vassoio" id="vassoio" inert>
+    <div class="largo">
+      <p id="scelte-fatte" role="status"></p>
+      <button type="button" class="principale" id="confronta">Confronta</button>
+      <button type="button" id="svuota">Svuota</button>
+    </div>
+  </div>
+</main>
+
+<footer class="largo pannello note">
+  <h2>Come leggere i numeri</h2>
+  <dl>
+    <div><dt>Ogni voce è una provincia</dt><dd>Cosenza comprende l'Università della Calabria, che ha sede a Rende. Ci sono le province con almeno 5.000 studenti da fuori nel 2025/2026.</dd></div>
+    <div><dt>«Da fuori» non vuol dire fuorisede</dt><dd>Sappiamo dove uno studente ha la residenza, non dove vive. Nel conto ci sono anche i pendolari e chi viene dall'estero.</dd></div>
+    <div><dt>I posti letto non sono tutti</dt><dd>Contiamo quelli degli enti regionali per il diritto allo studio e dei collegi universitari, al 1° novembre 2025. Mancano le residenze degli atenei e quelle private.</dd></div>
+    <div><dt>La tassa è una media</dt><dd>Riguarda tutti gli iscritti ai corsi di laurea nel 2024/2025, compreso chi non paga. Quanto pagheresti tu dipende dal tuo ISEE.</dd></div>
+    <div><dt>Le borse sono una stima</dt><dd>Il Ministero le conta per ateneo, non per città. Se un ateneo ha più sedi usiamo la stessa quota per tutte. Sono solo borse regionali, del 2024/2025.</dd></div>
+    <div><dt>L'affitto non è il prezzo di una stanza</dt><dd>È il canone medio al m² delle case affittate per intero con un contratto registrato nel 2025, moltiplicato per 20 m²: la parte di chi divide in quattro una casa da 80 m². Una stanza singola negli annunci costa di solito di più, e le spese sono escluse. Serve a confrontare le città, non a fare il bilancio.</dd></div>
+    <div><dt>In quali comuni</dt><dd>Affitti e trasporti sono del capoluogo, non di tutta la provincia. Per gli affitti contiamo Rende con Cosenza, Fisciano e Baronissi con Salerno, Urbino al posto di Pesaro, Forlì insieme a Cesena.</dd></div>
+    <div><dt>Chi non paga le tasse</dt><dd>Studenti degli atenei statali esonerati del tutto nel 2024/2025, soprattutto per reddito o perché hanno la borsa. Se un ateneo ha più sedi usiamo la stessa quota per tutte.</dd></div>
+    <div><dt>Autobus, tram e metro</dt><dd>Posti offerti moltiplicati per i chilometri percorsi, per abitante, nel 2024. Treni esclusi. Non dice se le corse sono puntuali o passano vicino all'ateneo. Per Urbino il dato non c'è.</dd></div>
+    <div><dt>Dati provvisori e incompleti</dt><dd>Gli iscritti 2025/2026 sono provvisori. Il Ministero esclude le università telematiche e i gruppi con meno di 5 studenti: manca circa il 3% degli iscritti.</dd></div>
+  </dl>
+  <p>Fonti: Ministero dell'Università e della Ricerca, <a href="https://dati-ustat.mur.gov.it">portale dei dati dell'istruzione superiore</a> (licenza <a href="https://www.dati.gov.it/iodl/2.0/">IODL 2.0</a>); per gli affitti «Agenzia delle entrate – OMI», <a href="https://catalogodatiomi.agenziaentrate.gov.it/catalogo-omi-be-rest/">Catalogo dati OMI</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>); per i trasporti Istat, <a href="https://www.istat.it/comunicato-stampa/ambiente-urbano-anno-2024/">Ambiente urbano 2024</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>). I numeri sono rielaborati.</p>
+  <p>I calcoli e il codice sono pubblici <a href="https://github.com/OSir-IDE/dove-studiare">su GitHub</a>.</p>
+</footer>
+
+<dialog id="faccia" aria-labelledby="titolo-faccia">
+  <div class="testa">
+    <div><h2 id="titolo-faccia">Faccia a faccia</h2><button type="button" id="chiudi">Chiudi</button></div>
+    <div class="colonne" id="nomi"></div>
+  </div>
+  <div class="corpo" id="corpo"></div>
+</dialog>
+
+<script>
+// Lo sfondo: l'Italia vista dall'orbita all'alba. Le luci sono le province, le scie gli studenti che cambiano provincia.
+// Tutto è disegnato qui su un canvas, senza librerie né immagini. Coste e posizioni sono approssimate: servono al disegno.
+const Sfondo = (() => {
+  const STUDENTI_PER_SCIA = 600;
+  const COSTE = [
+    [7.53,43.78,7.78,43.81,8.03,43.88,8.23,44.05,8.48,44.3,8.93,44.4,9.21,44.3,9.4,44.26,9.83,44.06,10.03,44.03,10.23,43.87,10.3,43.55,10.49,43.3,10.5,42.93,10.75,42.92,10.88,42.76,11.13,42.55,11.1,42.38,11.29,42.41,11.79,42.09,12.22,41.77,12.62,41.45,13.04,41.23,13.57,41.21,13.93,41.02,14.05,40.79,14.25,40.83,14.32,40.57,14.76,40.67,14.98,40.35,15.27,40.03,15.63,40.07,15.78,39.81,16.03,39.36,16.21,38.93,15.83,38.62,15.9,38.42,15.64,38.22,15.65,38.02,16.06,37.92,16.26,38.23,16.58,38.45,16.55,38.69,16.62,38.82,17.1,38.9,17.13,39.08,17.15,39.4,16.95,39.5,16.52,39.66,16.53,39.87,16.72,40.2,16.83,40.36,17.2,40.46,17.9,40.26,17.98,40.05,18.36,39.8,18.5,40.15,18.25,40.46,17.98,40.65,17.3,40.95,16.87,41.13,16.28,41.32,15.92,41.62,16.18,41.88,15.88,41.93,15,42,14.72,42.12,14.4,42.35,14.22,42.47,13.89,42.95,13.73,43.31,13.62,43.55,13.52,43.62,12.92,43.92,12.57,44.07,12.28,44.42,12.38,44.8,12.54,44.95,12.3,45.22,12.4,45.42,12.65,45.5,12.88,45.59,13.14,45.67,13.4,45.68,13.54,45.77,13.75,45.62,13.9,45.63,13.8,45.8,13.6,45.97,13.65,46.18,13.38,46.3,13.7,46.52,13.2,46.55,12.75,46.64,12.38,46.7,12.3,46.9,12.13,47.05,11.65,46.99,11.17,46.96,10.98,46.77,10.48,46.86,10.47,46.55,10.1,46.6,10.05,46.42,10.15,46.25,9.95,46.36,9.7,46.3,9.45,46.48,9.28,46.48,9.25,46.23,9.02,46.03,8.93,45.85,8.8,45.99,8.6,46.12,8.43,46.3,8.45,46.46,8.2,46.3,8.03,46.1,7.88,45.92,7.55,45.97,7.1,45.87,6.83,45.83,6.8,45.7,7,45.52,7.12,45.25,6.65,45.1,6.75,44.92,7.02,44.83,6.9,44.55,6.9,44.35,7,44.23,7.35,44.12,7.67,44.17,7.5,43.93],
+    [15.65,38.27,15.56,38.18,15.29,37.85,15.09,37.5,15.22,37.22,15.3,37.05,15.13,36.68,14.85,36.72,14.43,36.88,14.25,37.06,13.93,37.1,13.55,37.27,13.08,37.5,12.58,37.65,12.43,37.8,12.5,38.02,12.73,38.18,12.88,38.03,13.2,38.2,13.36,38.13,14.02,38.04,14.74,38.16,15.24,38.27],
+    [8.2,40.97,8.42,40.84,8.8,40.93,9.19,41.24,9.55,41.13,9.62,40.93,9.8,40.55,9.72,40.35,9.71,39.94,9.63,39.3,9.52,39.11,9.12,39.21,9.02,38.98,8.65,38.87,8.38,39.03,8.38,39.3,8.46,39.6,8.5,39.88,8.38,40.03,8.47,40.3,8.3,40.56,8.13,40.73],
+  ].map(v => v.reduce((r, x, i) => (i % 2 ? r.at(-1).push(x) : r.push([x]), r), []));
+
+  // ---------------------------------------------------------------- geometria: chilometri attorno al centro dell'Italia
+  const R = 6371, RAD = Math.PI / 180, LAT0 = 41.9 * RAD, LON0 = 12.4 * RAD;
+  const s0 = Math.sin(LAT0), c0 = Math.cos(LAT0);
+  function posizione(lon, lat, quota = 0) {
+    const f = lat * RAD, l = lon * RAD - LON0, r = R + quota;
+    const cf = Math.cos(f), sf = Math.sin(f), cl = Math.cos(l);
+    return [r * cf * Math.sin(l), r * (sf * c0 - cf * s0 * cl), r * (sf * s0 + cf * c0 * cl) - R];
+  }
+  function dentro(lon, lat, costa) {
+    let si = false;
+    for (let i = 0, j = costa.length - 1; i < costa.length; j = i++) {
+      const [xi, yi] = costa[i], [xj, yj] = costa[j];
+      if ((yi > lat) !== (yj > lat) && lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) si = !si;
+    }
+    return si;
+  }
+  // Numeri casuali sempre uguali: la scena è la stessa a ogni visita.
+  let seme = 7;
+  const caso = () => (seme = (seme * 16807) % 2147483647) / 2147483647;
+  const misto = (a, b, t) => a + (b - a) * t;
+  const morbido = t => t * t * (3 - 2 * t);
+
+  return function avvia(tela, { testo, luoghi, viaggi, citta, alPassaggio, allaScelta }) {
+    const vista = tela.getContext("2d");
+    // Cielo e terra si ridisegnano solo se la telecamera si muove; scie e luci a ogni fotogramma.
+    const fondale = document.createElement("canvas"), dietro = fondale.getContext("2d");
+    let g = vista, inquadrato = "";
+    const ridotto = matchMedia("(prefers-reduced-motion: reduce)");
+    const terre = COSTE.map(c => c.map(([x, y]) => posizione(x, y)));
+    const punti = [];
+    for (let lat = 36.6, riga = 0; lat < 47.2; lat += .125, riga++)
+      for (let lon = 6.5 + (riga % 2) * .084; lon < 18.7; lon += .168)
+        if (COSTE.some(c => dentro(lon, lat, c))) {
+          const vicina = Math.min(...Object.values(luoghi).map(([la, lo]) => Math.hypot(la - lat, (lo - lon) * .74)));
+          punti.push({ p: posizione(lon, lat), calore: Math.exp(-((vicina / .22) ** 2)) });
+        }
+    const luci = Object.entries(luoghi).map(([codice, [lat, lon]]) => {
+      const c = citta.find(x => x.codice === codice);
+      return { codice, nome: c?.nome, p: posizione(lon, lat), forza: 0, meta: 0, x: 0, y: 0, c };
+    });
+    const perCodice = Object.fromEntries(luci.map(l => [l.codice, l]));
+
+    // Una scia ogni 600 studenti, distribuite in proporzione: anche le tratte piccole hanno la loro parte.
+    const scie = [], rotte = [];
+    let resto = STUDENTI_PER_SCIA / 2;
+    for (const [da, a, n] of viaggi) {
+      const A = perCodice[da].p, B = perCodice[a].p, km = Math.hypot(A[0] - B[0], A[1] - B[1]);
+      rotte.push({ a, A, B, km, n, lato: .06 });
+      resto += n;
+      for (; resto >= STUDENTI_PER_SCIA; resto -= STUDENTI_PER_SCIA) {
+        scie.push({ a, A, B, km, lato: (caso() - .5) * .16, t: caso(), passo: 1 / (3.2 + km / 130 + caso() * 2), luce: 1 });
+      }
+    }
+    const stelle = Array.from({ length: 220 }, () => [caso(), caso() ** 1.5, .4 + caso() * 1.1, .25 + caso() * .7]);
+
+    // ---------------------------------------------------------------- telecamera
+    let L = 0, H = 0, scala = 1, scorrimento = 0, cam = null, inPausa = false, coperto = false, prima = 0, richiesta = 0;
+    let scelte = [], indicata = null;
+    function inquadratura(s) {
+      const largo = L >= 1100, accanto = L > H * 1.15, t = morbido(s);
+      const fuoco = Math.min(1.25 * H, 2.1 * L);
+      const libero = largo ? L - 820 : L;              // lo spazio accanto alla classifica
+      const lontano = largo ? Math.max(fuoco * 1330 / (H * .92), fuoco * 1120 / libero) : 2300;
+      return {
+        fuoco, distanza: misto(accanto ? 1760 : 2250, lontano, t), alzo: misto(33, largo ? 72 : 60, t) * RAD,
+        cx: misto(accanto ? L * .71 : L * .46, largo ? L - libero / 2 - 8 : L * .5, t), cy: misto(accanto ? H * .64 : Math.max(H * .66, testo.offsetTop + testo.offsetHeight + fuoco * .22), H * .5, t),
+      };
+    }
+    let F, D, CX, CY, SA, CA;
+    function punta(q) { F = q.fuoco; D = q.distanza; CX = q.cx; CY = q.cy; SA = Math.sin(q.alzo); CA = Math.cos(q.alzo); }
+    function proietta(p, o) {
+      const y = p[1] + D * CA, z = p[2] - D * SA;
+      const fondo = y * CA - z * SA, su = y * SA + z * CA;
+      o[0] = CX + F * p[0] / fondo; o[1] = CY - F * su / fondo; o[2] = fondo;
+      return o;
+    }
+    function orizzonte() {
+      const cy = -D * CA, cz = D * SA + R, d = Math.hypot(cy, cz), ny = cy / d, nz = cz / d;
+      const k = R * R / d, r = R * Math.sqrt(1 - (R / d) ** 2), linea = [];
+      for (let i = -48; i <= 48; i++) {
+        const a = i / 48 * 80 * RAD, n = r * Math.cos(a);
+        const o = proietta([r * Math.sin(a), k * ny + n * nz, k * nz - n * ny - R], [0, 0, 0]);
+        if (o[2] > 50) linea.push([o[0], o[1]]);
+      }
+      return linea;
+    }
+
+    // ---------------------------------------------------------------- disegno
+    function bagliore(colore) {
+      const c = document.createElement("canvas"); c.width = c.height = 128;
+      const x = c.getContext("2d"), s = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+      s.addColorStop(0, `rgba(255,250,235,1)`); s.addColorStop(.07, `rgba(${colore},.95)`);
+      s.addColorStop(.22, `rgba(${colore},.32)`); s.addColorStop(.55, `rgba(${colore},.07)`); s.addColorStop(1, `rgba(${colore},0)`);
+      x.fillStyle = s; x.fillRect(0, 0, 128, 128);
+      return c;
+    }
+    const caldo = bagliore("255,154,118"), giallo = bagliore("255,225,77");
+    const o1 = [0, 0, 0], o2 = [0, 0, 0];
+
+    // Il cielo segue la curva della Terra: i colori dipendono dalla distanza dall'orizzonte.
+    function cielo() {
+      const linea = orizzonte(), n = linea.length;
+      const [ax, ay] = linea[n >> 2], [bx, by] = linea[n >> 1], [ex, ey] = linea[n - 1 - (n >> 2)];
+      const q = 2 * (ax * (by - ey) + bx * (ey - ay) + ex * (ay - by));
+      const A = ax * ax + ay * ay, B = bx * bx + by * by, E = ex * ex + ey * ey;
+      const ox = (A * (by - ey) + B * (ey - ay) + E * (ay - by)) / q, oy = (A * (ex - bx) + B * (ax - ex) + E * (bx - ax)) / q;
+      const raggio = Math.hypot(bx - ox, by - oy), alto = by;
+      g.fillStyle = "#070a2c"; g.fillRect(0, 0, L, H);
+      if (alto > -H * .3) {
+        const spesso = H * .62, c = g.createRadialGradient(ox, oy, raggio, ox, oy, raggio + spesso);
+        [[0, "#ffd9a8"], [.012, "#ffb184"], [.05, "#f5768a"], [.13, "#b34a9a"], [.28, "#5c2f92"], [.5, "#291f6c"], [.78, "#10114a"], [1, "#070a2c"]].forEach(x => c.addColorStop(...x));
+        g.fillStyle = c; g.fillRect(0, 0, L, H);
+        // a sinistra è ancora notte: lì sta il titolo
+        const notte = g.createLinearGradient(0, 0, L * .82, 0);
+        [[0, "rgba(9,10,46,.93)"], [.45, "rgba(12,12,56,.8)"], [.75, "rgba(20,16,70,.35)"], [1, "rgba(20,16,70,0)"]].forEach(x => notte.addColorStop(...x));
+        g.fillStyle = notte; g.fillRect(0, 0, L, H);
+        if (L <= H * 1.15) {         // sul telefono il testo occupa tutta la larghezza
+          const velo = g.createLinearGradient(0, 0, 0, alto);
+          velo.addColorStop(0, "rgba(9,10,46,.6)"); velo.addColorStop(.7, "rgba(9,10,46,.45)"); velo.addColorStop(1, "rgba(9,10,46,0)");
+          g.fillStyle = velo; g.fillRect(0, 0, L, H);
+        }
+        for (const [x, y, r, a] of stelle) {
+          const sx = x * L, sy = y * H * .8, d = (raggio - Math.hypot(sx - ox, sy - oy)) / -spesso;
+          if (d < .15) continue;
+          g.globalAlpha = a * Math.min(1, d * 1.6); g.fillStyle = "#fff"; g.fillRect(sx, sy, r, r);
+        }
+        g.globalAlpha = 1;
+        const sx = ox + (L * .8 - ox), sy = oy - Math.sqrt(Math.max(0, raggio ** 2 - sx ** 2 + 2 * sx * ox - ox ** 2)) + 6;
+        const sole = g.createRadialGradient(sx, sy, 0, sx, sy, Math.max(L, H) * .5);
+        [[0, "rgba(255,248,225,1)"], [.03, "rgba(255,225,165,.75)"], [.12, "rgba(255,160,115,.38)"], [.4, "rgba(255,100,120,.12)"], [1, "rgba(255,90,140,0)"]].forEach(x => sole.addColorStop(...x));
+        g.fillStyle = sole; g.fillRect(0, 0, L, H);
+      }
+      // la Terra: chiara al bordo, dove c'è l'atmosfera, scura sotto
+      const mare = g.createRadialGradient(ox, oy, Math.max(0, raggio - H * .8), ox, oy, raggio);
+      [[0, "#070b2a"], [.5, "#0d1342"], [.85, "#1a1b5e"], [.96, "#3a2c86"], [.993, "#7d5cc0"], [1, "#e3b8e0"]].forEach(x => mare.addColorStop(...x));
+      g.fillStyle = mare; g.beginPath(); g.arc(ox, oy, raggio, 0, 7); g.fill();
+      if (alto > -H * .3) {        // il bordo si spegne sotto il titolo
+        const ombra = g.createLinearGradient(0, 0, L * .6, 0);
+        ombra.addColorStop(0, "rgba(9,10,46,.72)"); ombra.addColorStop(.6, "rgba(9,10,46,.5)"); ombra.addColorStop(1, "rgba(9,10,46,0)");
+        g.fillStyle = ombra; g.fillRect(0, 0, L, H);
+      }
+    }
+    function terra() {
+      g.lineJoin = "round";
+      for (const costa of terre) {
+        // curve per i punti medi: la costa viene morbida
+        const v = costa.map(p => proietta(p, [0, 0, 0])), m = v.map((a, i) => { const b = v[(i + 1) % v.length]; return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; });
+        g.beginPath(); g.moveTo(...m.at(-1)); v.forEach((a, i) => g.quadraticCurveTo(a[0], a[1], ...m[i])); g.closePath();
+        g.fillStyle = "rgba(74,82,190,.34)"; g.fill();
+        g.strokeStyle = "rgba(150,165,255,.12)"; g.lineWidth = 7; g.stroke();
+        g.strokeStyle = "rgba(180,192,255,.55)"; g.lineWidth = 1; g.stroke();
+      }
+      for (const { p, calore } of punti) {
+        proietta(p, o1);
+        const r = Math.max(1, F / o1[2] * 3.4);
+        g.fillStyle = calore > .35 ? `rgba(255,190,150,${.35 + calore * .5})` : "rgba(160,172,255,.38)";
+        g.fillRect(o1[0] - r / 2, o1[1] - r / 2, r, r);
+      }
+    }
+    function inVolo(s, t, o) {       // arco sopra la mappa, più alto se il viaggio è lungo
+      const [A, B] = [s.A, s.B], h = Math.sin(Math.PI * t), dx = B[0] - A[0], dy = B[1] - A[1];
+      return proietta([A[0] + dx * t - dy * s.lato * h, A[1] + dy * t + dx * s.lato * h, misto(A[2], B[2], t) + h * s.km * .2], o);
+    }
+    function disegna(dt) {
+      g.setTransform(scala, 0, 0, scala, 0, 0);
+      punta(cam);
+      const ora = [L, H, scala, F, D, CX, CY, SA].map(x => x.toFixed(3)).join();
+      if (ora !== inquadrato) {
+        inquadrato = ora; g = dietro; g.setTransform(scala, 0, 0, scala, 0, 0);
+        cielo(); terra(); g = vista;
+      }
+      g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(fondale, 0, 0); g.setTransform(scala, 0, 0, scala, 0, 0);
+      g.globalCompositeOperation = "lighter"; g.lineCap = "round";
+      const accese = new Set(indicata ? [...scelte, indicata] : scelte);
+      // Di una città scelta si vedono tutte le provenienze, anche a sfondo fermo.
+      if (accese.size) for (const v of rotte) if (accese.has(v.a)) {
+        g.strokeStyle = "rgba(255,225,77,.3)"; g.lineWidth = Math.min(5, .5 + v.n / 700);
+        g.beginPath();
+        for (let i = 0; i <= 14; i++) { inVolo(v, i / 14, o1); i ? g.lineTo(o1[0], o1[1]) : g.moveTo(o1[0], o1[1]); }
+        g.stroke();
+      }
+      const fasci = {};                         // tratti della stessa tinta, disegnati insieme
+      for (const s of scie) {
+        s.t += dt * s.passo; if (s.t > 1.08) s.t = 0;
+        const mia = accese.has(s.a), meta = accese.size ? (mia ? 1.5 : .1) : .8;
+        s.luce += (meta - s.luce) * Math.min(1, dt * 6 + (dt ? 0 : 1));
+        const testa = Math.min(1, s.t), coda = Math.max(0, s.t - .2);
+        if (testa <= coda) continue;
+        const a = Math.min(1, s.luce * (.25 + .75 * Math.sin(Math.PI * Math.min(1, testa))));
+        inVolo(s, coda, o2);                    // tre tratti, sempre più chiari verso la testa
+        for (let i = 1; i <= 3; i++) {
+          inVolo(s, misto(coda, testa, i / 3), o1);
+          const tono = Math.round(a * [0, .15, .4, .95][i] * 12);
+          if (tono) { const v = fasci[(mia ? "m" : "a") + tono] ??= new Path2D(); v.moveTo(o2[0], o2[1]); v.lineTo(o1[0], o1[1]); }
+          o2[0] = o1[0]; o2[1] = o1[1];
+        }
+      }
+      for (const [k, v] of Object.entries(fasci)) {
+        const mia = k[0] === "m";
+        g.lineWidth = mia ? 1.8 : 1.2; g.strokeStyle = `rgba(${mia ? "255,225,77" : "255,176,140"},${k.slice(1) / 12})`; g.stroke(v);
+      }
+      for (const l of luci) {
+        l.forza += (l.meta - l.forza) * Math.min(1, dt * 5 + (dt ? 0 : 1));
+        proietta(l.p, o1); l.x = o1[0]; l.y = o1[1];
+        const accesa = accese.has(l.codice), k = F / o1[2];
+        const r = (l.c ? 14 + 74 * l.forza : 8) * k * (accesa ? 1.35 : 1);
+        g.globalAlpha = accese.size && !accesa ? .45 : 1;
+        g.drawImage(accesa ? giallo : caldo, l.x - r, l.y - r, 2 * r, 2 * r);
+      }
+      g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
+      nomi(accese);
+    }
+    function nomi(accese) {
+      const base = accese.size ? [...accese] : ["015", "058", "037", "063", "001", "082"].slice(0, L < 700 ? 4 : 6);
+      g.font = `600 ${L < 700 ? 13 : 15}px system-ui, "Segoe UI", sans-serif`; g.textBaseline = "middle";
+      for (const codice of base) {
+        const l = perCodice[codice]; if (!l) continue;
+        const w = g.measureText(l.nome).width, x = Math.min(l.x + 13, L - w - 10), y = l.y - 13;
+        if (accese.size) { g.fillStyle = "#ffe14d"; g.fillRect(x - 5, y - 12, w + 10, 24); g.fillStyle = "#0d1338"; }
+        else { g.lineWidth = 4; g.strokeStyle = "rgba(9,13,48,.75)"; g.strokeText(l.nome, x, y); g.fillStyle = "#fff"; }
+        g.fillText(l.nome, x, y + 1);
+      }
+    }
+
+    // ---------------------------------------------------------------- tempo
+    const fermo = () => inPausa || ridotto.matches;
+    function fotogramma(ora) {
+      richiesta = 0;
+      const dt = Math.min(.05, (ora - prima) / 1000 || 0); prima = ora;
+      const meta = inquadratura(ridotto.matches ? Math.round(scorrimento) : scorrimento);
+      let distanza = 0;
+      if (!cam || ridotto.matches) cam = meta;
+      else for (const k in meta) { const manca = meta[k] - cam[k], quota = Math.abs(manca) / (Math.abs(meta[k]) + 1);
+        cam[k] = quota < .0002 ? meta[k] : cam[k] + manca * Math.min(1, dt * 9); distanza += quota; }
+      disegna(fermo() ? 0 : dt);
+      if (!document.hidden && !coperto && (!fermo() || distanza > .0005)) chiedi();
+    }
+    const chiedi = () => { richiesta ||= requestAnimationFrame(fotogramma); };
+    function misura() {
+      L = tela.clientWidth; H = innerHeight; scala = Math.min(devicePixelRatio || 1, 1.75);
+      tela.width = fondale.width = L * scala; tela.height = fondale.height = H * scala; inquadrato = ""; cam = null; chiedi();
+    }
+    const leggi = () => { scorrimento = Math.min(1, Math.max(0, scrollY / (H * .85))); chiedi(); };
+    addEventListener("resize", () => { if (tela.clientWidth !== L || Math.abs(innerHeight - H) > 120) misura(); leggi(); });
+    addEventListener("scroll", leggi, { passive: true });
+    document.addEventListener("visibilitychange", () => { prima = performance.now(); chiedi(); });
+    ridotto.addEventListener("change", chiedi);
+
+    // Le luci si possono indicare e scegliere col mouse; da tastiera c'è la classifica, che fa le stesse cose.
+    function sotto(e) {
+      if (e.target !== tela) return null;
+      let migliore = null, d = 22;
+      for (const l of luci) { const q = Math.hypot(l.x - e.clientX, l.y - e.clientY); if (l.c && q < d) { d = q; migliore = l.codice; } }
+      return migliore;
+    }
+    addEventListener("pointermove", e => {
+      if (e.pointerType !== "mouse" || (e.target !== tela && !tela.dataset.sopra)) return;
+      const c = sotto(e); tela.style.cursor = c ? "pointer" : ""; tela.dataset.sopra = c ? "si" : "";
+      alPassaggio(c);
+    }, { passive: true });
+    tela.addEventListener("click", e => { const c = sotto(e); if (c) allaScelta(c); });
+
+    misura(); leggi();
+    return {
+      scie: scie.length,
+      valori(v) { const m = Math.max(...Object.values(v)); for (const l of luci) l.meta = l.c ? v[l.codice] / m : 0; chiedi(); },
+      evidenzia(codici) { scelte = codici; chiedi(); },
+      indica(codice) { if (indicata !== codice) { indicata = codice; chiedi(); } },
+      pausa(si) { inPausa = si; prima = performance.now(); chiedi(); },
+      copri(si) { coperto = si; prima = performance.now(); if (!si) chiedi(); },
+    };
+  };
+})();
+
+</script>
+<script>
+const CITTA = [{"codice":"042","nome":"Ancona","studenti":13724,"da_fuori":8611,"quota_da_fuori":62.7,"posti":474,"posti_ogni_100":5.5,"tassa_statali":859,"tassa_non_statali":null,"borse_ogni_100":11.6,"esonerati_ogni_100":37.6,"affitto":133,"affitto_mq":6.66,"case_affittate":3354,"comuni_affitto":"Ancona","trasporti":3701,"comuni_trasporti":"Ancona","atenei":[{"nome":"Marche","gestione":"statale","studenti":13716,"tassa":860}]},{"codice":"072","nome":"Bari","studenti":50008,"da_fuori":21471,"quota_da_fuori":42.9,"posti":1472,"posti_ogni_100":6.9,"tassa_statali":741,"tassa_non_statali":7403,"borse_ogni_100":21.8,"esonerati_ogni_100":43.9,"affitto":137,"affitto_mq":6.83,"case_affittate":6033,"comuni_affitto":"Bari","trasporti":2749,"comuni_trasporti":"Bari","atenei":[{"nome":"Bari","gestione":"statale","studenti":36936,"tassa":755},{"nome":"Bari Politecnico","gestione":"statale","studenti":10576,"tassa":692},{"nome":"Casamassima – LUM G. Degennaro","gestione":"non statale","studenti":2496,"tassa":7403}]},{"codice":"016","nome":"Bergamo","studenti":19351,"da_fuori":7351,"quota_da_fuori":38,"posti":204,"posti_ogni_100":2.8,"tassa_statali":791,"tassa_non_statali":13198,"borse_ogni_100":8.9,"esonerati_ogni_100":34.8,"affitto":167,"affitto_mq":8.35,"case_affittate":4261,"comuni_affitto":"Bergamo","trasporti":2936,"comuni_trasporti":"Bergamo","atenei":[{"nome":"Bergamo","gestione":"statale","studenti":18436,"tassa":774},{"nome":"Milano Bicocca","gestione":"statale","studenti":670,"tassa":1228},{"nome":"Rozzano (MI) Humanitas University","gestione":"non statale","studenti":119,"tassa":13178}]},{"codice":"037","nome":"Bologna","studenti":64255,"da_fuori":46446,"quota_da_fuori":72.3,"posti":2305,"posti_ogni_100":5,"tassa_statali":1264,"tassa_non_statali":null,"borse_ogni_100":16,"esonerati_ogni_100":31.7,"affitto":224,"affitto_mq":11.2,"case_affittate":14128,"comuni_affitto":"Bologna","trasporti":3912,"comuni_trasporti":"Bologna","atenei":[{"nome":"Bologna","gestione":"statale","studenti":64146,"tassa":1265},{"nome":"Ferrara","gestione":"statale","studenti":109,"tassa":935}]},{"codice":"017","nome":"Brescia","studenti":20745,"da_fuori":5111,"quota_da_fuori":24.6,"posti":540,"posti_ogni_100":10.6,"tassa_statali":1204,"tassa_non_statali":6542,"borse_ogni_100":8.6,"esonerati_ogni_100":27.1,"affitto":148,"affitto_mq":7.41,"case_affittate":5067,"comuni_affitto":"Brescia","trasporti":6549,"comuni_trasporti":"Brescia","atenei":[{"nome":"Brescia","gestione":"statale","studenti":16349,"tassa":1204},{"nome":"Milano Cattolica","gestione":"non statale","studenti":4211,"tassa":6542},{"nome":"Milano","gestione":"statale","studenti":185,"tassa":1276}]},{"codice":"318","nome":"Cagliari","studenti":25301,"da_fuori":12007,"quota_da_fuori":47.5,"posti":516,"posti_ogni_100":4.3,"tassa_statali":708,"tassa_non_statali":null,"borse_ogni_100":29.7,"esonerati_ogni_100":48.2,"affitto":133,"affitto_mq":6.66,"case_affittate":3291,"comuni_affitto":"Cagliari","trasporti":5133,"comuni_trasporti":"Cagliari","atenei":[{"nome":"Cagliari","gestione":"statale","studenti":25301,"tassa":708}]},{"codice":"061","nome":"Caserta","studenti":17506,"da_fuori":6953,"quota_da_fuori":39.7,"posti":40,"posti_ogni_100":0.6,"tassa_statali":861,"tassa_non_statali":null,"borse_ogni_100":23.6,"esonerati_ogni_100":60.4,"affitto":99,"affitto_mq":4.95,"case_affittate":1850,"comuni_affitto":"Caserta","trasporti":1436,"comuni_trasporti":"Caserta","atenei":[{"nome":"Napoli Vanvitelli","gestione":"statale","studenti":17506,"tassa":861}]},{"codice":"087","nome":"Catania","studenti":38063,"da_fuori":13589,"quota_da_fuori":35.7,"posti":566,"posti_ogni_100":4.2,"tassa_statali":588,"tassa_non_statali":10755,"borse_ogni_100":20.2,"esonerati_ogni_100":41.4,"affitto":101,"affitto_mq":5.07,"case_affittate":5600,"comuni_affitto":"Catania","trasporti":2758,"comuni_trasporti":"Catania","atenei":[{"nome":"Catania","gestione":"statale","studenti":37881,"tassa":588},{"nome":"Rozzano (MI) Humanitas University","gestione":"non statale","studenti":117,"tassa":13178}]},{"codice":"079","nome":"Catanzaro","studenti":12035,"da_fuori":6394,"quota_da_fuori":53.1,"posti":240,"posti_ogni_100":3.8,"tassa_statali":515,"tassa_non_statali":null,"borse_ogni_100":36.3,"esonerati_ogni_100":57.4,"affitto":97,"affitto_mq":4.86,"case_affittate":1767,"comuni_affitto":"Catanzaro","trasporti":2058,"comuni_trasporti":"Catanzaro","atenei":[{"nome":"Catanzaro","gestione":"statale","studenti":12035,"tassa":515}]},{"codice":"069","nome":"Chieti","studenti":13332,"da_fuori":10012,"quota_da_fuori":75.1,"posti":90,"posti_ogni_100":0.9,"tassa_statali":613,"tassa_non_statali":null,"borse_ogni_100":17.5,"esonerati_ogni_100":47.9,"affitto":111,"affitto_mq":5.57,"case_affittate":2029,"comuni_affitto":"Chieti","trasporti":2867,"comuni_trasporti":"Chieti","atenei":[{"nome":"Chieti e Pescara","gestione":"statale","studenti":13224,"tassa":611},{"nome":"Teramo","gestione":"statale","studenti":108,"tassa":827}]},{"codice":"078","nome":"Cosenza","studenti":24373,"da_fuori":10784,"quota_da_fuori":44.2,"posti":2376,"posti_ogni_100":22,"tassa_statali":538,"tassa_non_statali":null,"borse_ogni_100":33.9,"esonerati_ogni_100":50.4,"affitto":104,"affitto_mq":5.18,"case_affittate":3440,"comuni_affitto":"Cosenza, Rende","trasporti":2095,"comuni_trasporti":"Cosenza","atenei":[{"nome":"Calabria","gestione":"statale","studenti":24373,"tassa":538}]},{"codice":"038","nome":"Ferrara","studenti":26026,"da_fuori":20738,"quota_da_fuori":79.7,"posti":354,"posti_ogni_100":1.7,"tassa_statali":935,"tassa_non_statali":null,"borse_ogni_100":11.9,"esonerati_ogni_100":35.1,"affitto":139,"affitto_mq":6.93,"case_affittate":5201,"comuni_affitto":"Ferrara","trasporti":1344,"comuni_trasporti":"Ferrara","atenei":[{"nome":"Ferrara","gestione":"statale","studenti":26026,"tassa":935}]},{"codice":"048","nome":"Firenze","studenti":55280,"da_fuori":32638,"quota_da_fuori":59,"posti":2020,"posti_ogni_100":6.2,"tassa_statali":984,"tassa_non_statali":null,"borse_ogni_100":9.9,"esonerati_ogni_100":25.7,"affitto":217,"affitto_mq":10.84,"case_affittate":14814,"comuni_affitto":"Firenze","trasporti":7072,"comuni_trasporti":"Firenze","atenei":[{"nome":"Firenze","gestione":"statale","studenti":55280,"tassa":984}]},{"codice":"040","nome":"Forlì-Cesena","studenti":11016,"da_fuori":8235,"quota_da_fuori":74.8,"posti":306,"posti_ogni_100":3.7,"tassa_statali":1265,"tassa_non_statali":null,"borse_ogni_100":16,"esonerati_ogni_100":31.7,"affitto":123,"affitto_mq":6.16,"case_affittate":3922,"comuni_affitto":"Forlì, Cesena","trasporti":1406,"comuni_trasporti":"Forlì, Cesena","atenei":[{"nome":"Bologna","gestione":"statale","studenti":11016,"tassa":1265}]},{"codice":"010","nome":"Genova","studenti":28581,"da_fuori":10416,"quota_da_fuori":36.4,"posti":1019,"posti_ogni_100":9.8,"tassa_statali":1271,"tassa_non_statali":null,"borse_ogni_100":12.2,"esonerati_ogni_100":29.5,"affitto":138,"affitto_mq":6.9,"case_affittate":12826,"comuni_affitto":"Genova","trasporti":4710,"comuni_trasporti":"Genova","atenei":[{"nome":"Genova","gestione":"statale","studenti":28581,"tassa":1271}]},{"codice":"066","nome":"L'Aquila","studenti":16533,"da_fuori":11647,"quota_da_fuori":70.4,"posti":218,"posti_ogni_100":1.9,"tassa_statali":528,"tassa_non_statali":null,"borse_ogni_100":10.6,"esonerati_ogni_100":27.3,"affitto":100,"affitto_mq":5.01,"case_affittate":3781,"comuni_affitto":"L'Aquila","trasporti":3562,"comuni_trasporti":"L'Aquila","atenei":[{"nome":"L'Aquila","gestione":"statale","studenti":16395,"tassa":525},{"nome":"Teramo","gestione":"statale","studenti":138,"tassa":827}]},{"codice":"075","nome":"Lecce","studenti":19695,"da_fuori":6233,"quota_da_fuori":31.6,"posti":588,"posti_ogni_100":9.4,"tassa_statali":555,"tassa_non_statali":null,"borse_ogni_100":28.6,"esonerati_ogni_100":57,"affitto":100,"affitto_mq":4.99,"case_affittate":2937,"comuni_affitto":"Lecce","trasporti":1192,"comuni_trasporti":"Lecce","atenei":[{"nome":"Salento","gestione":"statale","studenti":19695,"tassa":554}]},{"codice":"043","nome":"Macerata","studenti":13533,"da_fuori":9287,"quota_da_fuori":68.6,"posti":1677,"posti_ogni_100":18.1,"tassa_statali":717,"tassa_non_statali":null,"borse_ogni_100":13.3,"esonerati_ogni_100":39.6,"affitto":108,"affitto_mq":5.41,"case_affittate":1694,"comuni_affitto":"Macerata","trasporti":2266,"comuni_trasporti":"Macerata","atenei":[{"nome":"Macerata","gestione":"statale","studenti":8750,"tassa":662},{"nome":"Camerino","gestione":"statale","studenti":4552,"tassa":810},{"nome":"Marche","gestione":"statale","studenti":231,"tassa":860}]},{"codice":"083","nome":"Messina","studenti":25292,"da_fuori":12575,"quota_da_fuori":49.7,"posti":298,"posti_ogni_100":2.4,"tassa_statali":508,"tassa_non_statali":null,"borse_ogni_100":20.7,"esonerati_ogni_100":52.5,"affitto":96,"affitto_mq":4.79,"case_affittate":3464,"comuni_affitto":"Messina","trasporti":2338,"comuni_trasporti":"Messina","atenei":[{"nome":"Messina","gestione":"statale","studenti":25292,"tassa":508}]},{"codice":"015","nome":"Milano","studenti":186394,"da_fuori":120272,"quota_da_fuori":64.5,"posti":6935,"posti_ogni_100":5.8,"tassa_statali":1491,"tassa_non_statali":8952,"borse_ogni_100":9.8,"esonerati_ogni_100":30.7,"affitto":313,"affitto_mq":15.67,"case_affittate":64278,"comuni_affitto":"Milano","trasporti":16374,"comuni_trasporti":"Milano","atenei":[{"nome":"Milano","gestione":"statale","studenti":54299,"tassa":1276},{"nome":"Milano Politecnico","gestione":"statale","studenti":45094,"tassa":1946},{"nome":"Milano Bicocca","gestione":"statale","studenti":31408,"tassa":1228},{"nome":"Milano Cattolica","gestione":"non statale","studenti":26439,"tassa":6542},{"nome":"Milano Bocconi","gestione":"non statale","studenti":13688,"tassa":12843},{"nome":"Milano IULM","gestione":"non statale","studenti":7276,"tassa":6376},{"nome":"Milano San Raffaele","gestione":"non statale","studenti":6180,"tassa":13235},{"nome":"Rozzano (MI) Humanitas University","gestione":"non statale","studenti":2010,"tassa":13178}]},{"codice":"036","nome":"Modena","studenti":15598,"da_fuori":8781,"quota_da_fuori":56.3,"posti":674,"posti_ogni_100":7.7,"tassa_statali":1132,"tassa_non_statali":null,"borse_ogni_100":11.9,"esonerati_ogni_100":27.4,"affitto":157,"affitto_mq":7.86,"case_affittate":4292,"comuni_affitto":"Modena","trasporti":2238,"comuni_trasporti":"Modena","atenei":[{"nome":"Modena e Reggio Emilia","gestione":"statale","studenti":15598,"tassa":1132}]},{"codice":"063","nome":"Napoli","studenti":108898,"da_fuori":31267,"quota_da_fuori":28.7,"posti":505,"posti_ogni_100":1.6,"tassa_statali":723,"tassa_non_statali":2245,"borse_ogni_100":26.9,"esonerati_ogni_100":50.8,"affitto":155,"affitto_mq":7.76,"case_affittate":16936,"comuni_affitto":"Napoli","trasporti":2937,"comuni_trasporti":"Napoli","atenei":[{"nome":"Napoli Federico II","gestione":"statale","studenti":71257,"tassa":770},{"nome":"Napoli Parthenope","gestione":"statale","studenti":15680,"tassa":610},{"nome":"Napoli Benincasa","gestione":"non statale","studenti":8999,"tassa":2214},{"nome":"Napoli L'Orientale","gestione":"statale","studenti":7887,"tassa":432},{"nome":"Napoli Vanvitelli","gestione":"statale","studenti":5051,"tassa":861}]},{"codice":"003","nome":"Novara","studenti":7660,"da_fuori":5280,"quota_da_fuori":68.9,"posti":153,"posti_ogni_100":2.9,"tassa_statali":1038,"tassa_non_statali":null,"borse_ogni_100":10.2,"esonerati_ogni_100":35.3,"affitto":129,"affitto_mq":6.46,"case_affittate":3002,"comuni_affitto":"Novara","trasporti":2400,"comuni_trasporti":"Novara","atenei":[{"nome":"Piemonte Orientale","gestione":"statale","studenti":7660,"tassa":1038}]},{"codice":"028","nome":"Padova","studenti":63921,"da_fuori":46086,"quota_da_fuori":72.1,"posti":1832,"posti_ogni_100":4,"tassa_statali":1383,"tassa_non_statali":null,"borse_ogni_100":16.2,"esonerati_ogni_100":33.4,"affitto":165,"affitto_mq":8.27,"case_affittate":7522,"comuni_affitto":"Padova","trasporti":3890,"comuni_trasporti":"Padova","atenei":[{"nome":"Padova","gestione":"statale","studenti":63921,"tassa":1383}]},{"codice":"082","nome":"Palermo","studenti":43986,"da_fuori":14831,"quota_da_fuori":33.7,"posti":1026,"posti_ogni_100":6.9,"tassa_statali":679,"tassa_non_statali":4222,"borse_ogni_100":25.3,"esonerati_ogni_100":51.6,"affitto":107,"affitto_mq":5.34,"case_affittate":13126,"comuni_affitto":"Palermo","trasporti":1831,"comuni_trasporti":"Palermo","atenei":[{"nome":"Palermo","gestione":"statale","studenti":42488,"tassa":679},{"nome":"Roma LUMSA","gestione":"non statale","studenti":1390,"tassa":3961},{"nome":"Roma Saint Camillus","gestione":"non statale","studenti":108,"tassa":13955}]},{"codice":"034","nome":"Parma","studenti":29545,"da_fuori":19653,"quota_da_fuori":66.5,"posti":608,"posti_ogni_100":3.1,"tassa_statali":1065,"tassa_non_statali":null,"borse_ogni_100":15.3,"esonerati_ogni_100":29.9,"affitto":163,"affitto_mq":8.15,"case_affittate":6765,"comuni_affitto":"Parma","trasporti":3985,"comuni_trasporti":"Parma","atenei":[{"nome":"Parma","gestione":"statale","studenti":29545,"tassa":1065}]},{"codice":"018","nome":"Pavia","studenti":25428,"da_fuori":17780,"quota_da_fuori":69.9,"posti":2362,"posti_ogni_100":13.3,"tassa_statali":1285,"tassa_non_statali":null,"borse_ogni_100":9.6,"esonerati_ogni_100":38,"affitto":172,"affitto_mq":8.61,"case_affittate":4318,"comuni_affitto":"Pavia","trasporti":4031,"comuni_trasporti":"Pavia","atenei":[{"nome":"Pavia","gestione":"statale","studenti":25428,"tassa":1285}]},{"codice":"054","nome":"Perugia","studenti":28231,"da_fuori":12496,"quota_da_fuori":44.3,"posti":1356,"posti_ogni_100":10.9,"tassa_statali":824,"tassa_non_statali":8980,"borse_ogni_100":20.2,"esonerati_ogni_100":35.5,"affitto":122,"affitto_mq":6.1,"case_affittate":5725,"comuni_affitto":"Perugia","trasporti":2314,"comuni_trasporti":"Perugia","atenei":[{"nome":"Perugia","gestione":"statale","studenti":26873,"tassa":839},{"nome":"Perugia Stranieri","gestione":"statale","studenti":951,"tassa":413},{"nome":"Roma Link Campus","gestione":"non statale","studenti":407,"tassa":8980}]},{"codice":"041","nome":"Pesaro e Urbino","studenti":12908,"da_fuori":7705,"quota_da_fuori":59.7,"posti":1383,"posti_ogni_100":17.9,"tassa_statali":899,"tassa_non_statali":null,"borse_ogni_100":14.4,"esonerati_ogni_100":42.5,"affitto":107,"affitto_mq":5.35,"case_affittate":1394,"comuni_affitto":"Urbino","trasporti":null,"comuni_trasporti":null,"atenei":[{"nome":"Urbino","gestione":"statale","studenti":12388,"tassa":900},{"nome":"Marche","gestione":"statale","studenti":487,"tassa":860}]},{"codice":"050","nome":"Pisa","studenti":42664,"da_fuori":32254,"quota_da_fuori":75.6,"posti":1510,"posti_ogni_100":4.7,"tassa_statali":918,"tassa_non_statali":null,"borse_ogni_100":11.9,"esonerati_ogni_100":39.4,"affitto":152,"affitto_mq":7.6,"case_affittate":3701,"comuni_affitto":"Pisa","trasporti":3363,"comuni_trasporti":"Pisa","atenei":[{"nome":"Pisa","gestione":"statale","studenti":42664,"tassa":918}]},{"codice":"035","nome":"Reggio nell'Emilia","studenti":8646,"da_fuori":5345,"quota_da_fuori":61.8,"posti":131,"posti_ogni_100":2.5,"tassa_statali":1132,"tassa_non_statali":null,"borse_ogni_100":11.9,"esonerati_ogni_100":27.4,"affitto":131,"affitto_mq":6.53,"case_affittate":3551,"comuni_affitto":"Reggio nell'Emilia","trasporti":2070,"comuni_trasporti":"Reggio nell'Emilia","atenei":[{"nome":"Modena e Reggio Emilia","gestione":"statale","studenti":8646,"tassa":1132}]},{"codice":"058","nome":"Roma","studenti":210578,"da_fuori":74179,"quota_da_fuori":35.2,"posti":3829,"posti_ogni_100":5.2,"tassa_statali":891,"tassa_non_statali":8203,"borse_ogni_100":12.3,"esonerati_ogni_100":38,"affitto":243,"affitto_mq":12.13,"case_affittate":54506,"comuni_affitto":"Roma","trasporti":7293,"comuni_trasporti":"Roma","atenei":[{"nome":"Roma La Sapienza","gestione":"statale","studenti":106074,"tassa":940},{"nome":"Roma Tre","gestione":"statale","studenti":35820,"tassa":732},{"nome":"Roma Tor Vergata","gestione":"statale","studenti":29493,"tassa":906},{"nome":"Roma Luiss","gestione":"non statale","studenti":11586,"tassa":10553},{"nome":"Roma LUMSA","gestione":"non statale","studenti":7822,"tassa":3961},{"nome":"Milano Cattolica","gestione":"non statale","studenti":5335,"tassa":6542},{"nome":"Roma Saint Camillus","gestione":"non statale","studenti":3713,"tassa":13955},{"nome":"Roma Biomedico","gestione":"non statale","studenti":3335,"tassa":9323},{"nome":"Roma Europea","gestione":"non statale","studenti":2336,"tassa":5256},{"nome":"Roma Foro Italico","gestione":"statale","studenti":2318,"tassa":854},{"nome":"Roma Link Campus","gestione":"non statale","studenti":1626,"tassa":8980},{"nome":"Roma UNINT","gestione":"non statale","studenti":779,"tassa":4974},{"nome":"Tuscia","gestione":"statale","studenti":341,"tassa":634}]},{"codice":"065","nome":"Salerno","studenti":32622,"da_fuori":13626,"quota_da_fuori":41.8,"posti":456,"posti_ogni_100":3.3,"tassa_statali":605,"tassa_non_statali":2214,"borse_ogni_100":29.4,"esonerati_ogni_100":49.5,"affitto":116,"affitto_mq":5.8,"case_affittate":2975,"comuni_affitto":"Salerno, Fisciano, Baronissi","trasporti":1063,"comuni_trasporti":"Salerno","atenei":[{"nome":"Salerno","gestione":"statale","studenti":32622,"tassa":605}]},{"codice":"052","nome":"Siena","studenti":13166,"da_fuori":8894,"quota_da_fuori":67.6,"posti":1175,"posti_ogni_100":13.2,"tassa_statali":1104,"tassa_non_statali":null,"borse_ogni_100":17.4,"esonerati_ogni_100":30.6,"affitto":143,"affitto_mq":7.14,"case_affittate":2459,"comuni_affitto":"Siena","trasporti":3799,"comuni_trasporti":"Siena","atenei":[{"nome":"Siena","gestione":"statale","studenti":11902,"tassa":1130},{"nome":"Siena Stranieri","gestione":"statale","studenti":1264,"tassa":878}]},{"codice":"001","nome":"Torino","studenti":112803,"da_fuori":52905,"quota_da_fuori":46.9,"posti":3895,"posti_ogni_100":7.4,"tassa_statali":943,"tassa_non_statali":6542,"borse_ogni_100":14.8,"esonerati_ogni_100":34.8,"affitto":162,"affitto_mq":8.11,"case_affittate":32465,"comuni_affitto":"Torino","trasporti":4887,"comuni_trasporti":"Torino","atenei":[{"nome":"Torino","gestione":"statale","studenti":75792,"tassa":986},{"nome":"Torino Politecnico","gestione":"statale","studenti":36866,"tassa":852},{"nome":"Milano Cattolica","gestione":"non statale","studenti":145,"tassa":6542}]},{"codice":"022","nome":"Trento","studenti":16905,"da_fuori":9778,"quota_da_fuori":57.8,"posti":1187,"posti_ogni_100":12.1,"tassa_statali":1204,"tassa_non_statali":null,"borse_ogni_100":13.1,"esonerati_ogni_100":23,"affitto":136,"affitto_mq":6.82,"case_affittate":4089,"comuni_affitto":"Trento","trasporti":3619,"comuni_trasporti":"Trento","atenei":[{"nome":"Trento","gestione":"statale","studenti":16068,"tassa":1210},{"nome":"Verona","gestione":"statale","studenti":837,"tassa":1094}]},{"codice":"032","nome":"Trieste","studenti":14821,"da_fuori":10635,"quota_da_fuori":71.8,"posti":808,"posti_ogni_100":7.6,"tassa_statali":1087,"tassa_non_statali":null,"borse_ogni_100":20.5,"esonerati_ogni_100":35.3,"affitto":159,"affitto_mq":7.93,"case_affittate":5495,"comuni_affitto":"Trieste","trasporti":6947,"comuni_trasporti":"Trieste","atenei":[{"nome":"Trieste","gestione":"statale","studenti":14821,"tassa":1087}]},{"codice":"030","nome":"Udine","studenti":12791,"da_fuori":6181,"quota_da_fuori":48.3,"posti":343,"posti_ogni_100":5.5,"tassa_statali":1199,"tassa_non_statali":null,"borse_ogni_100":17.9,"esonerati_ogni_100":30.5,"affitto":126,"affitto_mq":6.28,"case_affittate":2943,"comuni_affitto":"Udine","trasporti":3132,"comuni_trasporti":"Udine","atenei":[{"nome":"Udine","gestione":"statale","studenti":12791,"tassa":1199}]},{"codice":"012","nome":"Varese","studenti":11102,"da_fuori":5364,"quota_da_fuori":48.3,"posti":205,"posti_ogni_100":3.8,"tassa_statali":1731,"tassa_non_statali":7100,"borse_ogni_100":4.5,"esonerati_ogni_100":27.9,"affitto":153,"affitto_mq":7.64,"case_affittate":2098,"comuni_affitto":"Varese","trasporti":3063,"comuni_trasporti":"Varese","atenei":[{"nome":"Insubria","gestione":"statale","studenti":9025,"tassa":1731},{"nome":"Castellanza LIUC","gestione":"non statale","studenti":2011,"tassa":6914}]},{"codice":"027","nome":"Venezia","studenti":23115,"da_fuori":17452,"quota_da_fuori":75.5,"posti":995,"posti_ogni_100":5.7,"tassa_statali":1485,"tassa_non_statali":13955,"borse_ogni_100":14.2,"esonerati_ogni_100":26.4,"affitto":185,"affitto_mq":9.24,"case_affittate":6994,"comuni_affitto":"Venezia","trasporti":9950,"comuni_trasporti":"Venezia","atenei":[{"nome":"Ca' Foscari Venezia","gestione":"statale","studenti":16583,"tassa":1475},{"nome":"Venezia Iuav","gestione":"statale","studenti":4479,"tassa":1624},{"nome":"Padova","gestione":"statale","studenti":873,"tassa":1383},{"nome":"Trieste","gestione":"statale","studenti":823,"tassa":1087},{"nome":"Roma Saint Camillus","gestione":"non statale","studenti":357,"tassa":13955}]},{"codice":"023","nome":"Verona","studenti":22581,"da_fuori":11496,"quota_da_fuori":50.9,"posti":566,"posti_ogni_100":4.9,"tassa_statali":1094,"tassa_non_statali":null,"borse_ogni_100":11.9,"esonerati_ogni_100":24.1,"affitto":160,"affitto_mq":8.01,"case_affittate":8917,"comuni_affitto":"Verona","trasporti":2955,"comuni_trasporti":"Verona","atenei":[{"nome":"Verona","gestione":"statale","studenti":22581,"tassa":1094}]}];
+const VIAGGI = [["108","015",16316],["061","063",12452],["012","015",10566],["059","058",9543],["004","001",9033],["016","015",8936],["024","028",8390],["013","015",7679],["046","050",7584],["065","063",7498],["060","058",7255],["026","028",7174],["027","028",7026],["110","072",6615],["063","065",5744],["049","050",5565],["084","082",5518],["097","015",5263],["047","048",5230],["063","061",5153],["015","018",5013],["064","065",4968],["100","048",4916],["081","082",4541],["089","087",4515],["026","027",4300],["073","072",4187],["051","048",4185],["017","015",3705],["035","034",3626],["023","028",3550],["036","037",3466],["079","078",3293],["042","043",3287],["064","063",3265],["080","083",3222],["039","037",3220],["074","075",3186],["040","037",3150],["005","001",3139],["009","010",3127],["063","058",3106],["056","058",3104],["035","036",3064],["018","015",2986],["071","072",2967],["045","050",2959],["037","038",2930],["080","078",2898],["024","023",2896],["068","069",2863],["003","015",2848],["036","035",2812],["019","015",2782],["074","072",2627],["033","034",2557],["028","038",2517],["098","015",2491],["088","087",2488],["110","071",2447],["028","027",2438],["099","037",2435],["030","032",2413],["115","318",2408],["119","318",2372],["065","058",2342],["073","075",2302],["067","066",2222],["011","050",2195],["086","087",2188],["029","038",2178],["093","030",2157],["062","063",2124],["006","001",2093],["016","017",2069],["102","078",2058],["015","012",2051],["117","318",2050],["069","068",2049],["061","058",2029],["101","078",2024],["114","318",1996],["078","079",1971],["085","087",1955],["024","027",1922],["057","058",1889],["017","023",1881],["058","015",1854],["077","072",1853],["087","083",1849],["096","001",1790],["055","058",1789],["048","050",1769],["037","040",1757],["099","041",1747],["058","056",1736],["078","058",1725],["014","015",1662],["023","022",1649],["050","048",1644],["013","012",1643],["043","042",1643],["006","010",1636],["055","054",1633],["022","023",1613],["066","058",1600],["031","032",1584],["035","037",1573],["042","041",1566],["015","016",1554],["085","082",1541],["075","001",1523],["083","082",1520],["017","016",1517],["026","030",1497],["109","043",1490],["075","058",1459],["053","052",1447],["007","001",1413],["020","023",1399],["020","034",1388],["033","015",1375],["015","003",1374],["008","010",1372],["076","058",1359],["080","079",1355],["039","040",1354],["024","022",1351],["002","001",1349],["093","028",1349],["075","015",1331],["098","018",1324],["038","037",1323],["023","015",1317],["063","015",1266],["046","048",1265],["052","048",1262],["085","086",1257],["019","034",1249],["108","016",1249],["026","032",1245],["006","018",1236],["072","058",1234],["039","038",1229],["041","037",1218],["113","312",1215],["073","058",1203],["068","066",1194],["036","034",1180],["044","043",1167],["008","001",1159],["029","028",1157],["071","058",1157],["064","058",1153],["041","042",1152],["075","072",1152],["093","032",1143],["083","087",1139],["061","060",1129],["009","001",1119],["080","058",1118],["053","050",1117],["051","054",1115],["017","028",1114],["114","312",1109],["001","015",1098],["101","079",1088],["022","028",1082],["064","062",1073],["027","038",1056],["116","318",1055],["027","032",1044],["044","042",1038],["024","038",1036],["067","069",1035],["099","040",1015],["103","015",1001],["049","048",991],["030","028",990],["047","050",988],["072","015",973],["025","028",972],["069","058",971],["051","052",968],["061","065",967],["088","001",963],["097","016",948],["076","063",942],["069","066",940],["109","042",935],["054","058",919],["312","318",918],["087","086",912],["042","037",889],["019","017",886],["023","038",883],["102","079",881],["048","052",876],["028","024",875],["060","066",875],["076","065",869],["010","015",865],["072","071",864],["026","015",863],["076","072",857],["062","070",853],["017","034",848],["059","060",847],["072","001",846],["057","066",845],["084","086",842],["015","001",834],["089","083",834],["027","026",820],["068","058",807],["067","058",799],["058","066",785],["073","001",776],["059","063",773],["053","048",766],["087","015",759],["003","001",757],["083","058",757],["024","015",754],["065","015",753],["006","015",751],["084","087",750],["031","030",749],["093","027",746],["071","069",741],["058","001",740],["087","001",739],["021","022",738],["074","001",734],["034","015",733],["040","099",733],["113","318",727],["003","002",722],["011","010",721],["062","058",715],["079","058",713],["089","001",713],["068","067",711],["026","038",710],["037","036",710],["020","017",709],["081","001",708],["037","015",702],["001","003",700],["071","015",699],["087","058",694],["040","039",690],["048","037",687],["082","058",680],["080","015",670],["062","065",669],["082","083",669],["048","015",665],["071","070",663],["026","022",662],["016","018",655],["069","037",655],["067","068",652],["010","001",650],["022","015",650],["020","015",647],["023","027",645],["020","037",644],["040","041",644],["017","022",640],["070","058",628],["023","024",627],["042","054",624],["058","059",623],["034","035",621],["002","003",616],["036","038",604],["074","058",604],["022","037",599],["088","058",597],["023","037",594],["001","004",591],["028","029",588],["082","001",588],["020","036",586],["028","023",581],["075","037",580],["066","069",572],["065","061",569],["043","054",565],["075","038",557],["022","021",555],["080","001",555],["115","312",555],["073","015",551],["019","016",547],["082","015",545],["089","086",544],["072","077",541],["027","015",536],["098","034",536],["030","027",535],["026","037",532],["081","058",531],["015","058",530],["069","042",527],["110","058",524],["020","028",521],["010","009",519],["078","015",518],["034","037",516],["071","037",515],["066","068",513],["069","015",513],["069","067",513],["067","042",510],["001","005",506],["028","015",506],["108","012",506],["076","001",505],["027","030",502],["058","037",498],["084","001",496],["025","022",495],["030","031",494],["084","083",492],["094","070",492],["083","001",488],["044","058",484],["068","015",483],["044","037",482],["042","058",480],["065","001",480],["067","037",480],["035","015",476],["083","015",472],["068","037",470],["089","058",470],["070","068",467],["001","058",466],["070","069",466],["036","015",465],["078","063",463],["067","043",462],["099","015",462],["014","018",461],["052","054",459],["006","003",457],["020","038",457],["051","037",457],["048","058",454],["024","037",453],["033","018",452],["054","037",451],["054","015",450],["030","015",448],["028","026",440],["005","006",435],["020","022",435],["058","054",435],["026","024",434],["312","001",432],["023","017",431],["071","068",430],["069","001",427],["081","015",427],["025","032",424],["054","048",423],["061","066",423],["037","039",422],["012","013",420],["077","058",420],["042","015",418],["055","056",418],["063","001",418],["063","066",418],["037","028",417],["065","037",417],["041","015",412],["072","037",412],["084","058",412],["088","083",412],["028","037",411],["079","015",411],["017","037",408],["022","038",408],["037","048",407],["045","034",407],["016","028",406],["075","034",405],["037","035",404],["054","001",404],["103","018",403],["015","037",402],["077","076",402],["087","089",402],["108","018",402],["061","015",400],["085","083",399],["074","015",397],["041","040",396],["029","037",395],["038","028",395],["053","058",393],["025","027",391],["027","037",390],["056","054",390],["015","098",389],["019","018",388],["076","015",384],["101","058",384],["102","058",382],["043","041",381],["071","001",381],["043","037",380],["088","050",378],["020","035",376],["078","001",374],["009","015",373],["318","001",373],["058","048",372],["026","023",371],["100","037",371],["076","069",367],["077","001",366],["075","069",365],["076","071",359],["070","037",358],["072","073",358],["063","037",356],["073","069",356],["096","003",356],["039","015",355],["017","001",354],["061","070",354],["065","076",353],["082","085",353],["045","048",352],["076","054",352],["002","015",350],["043","058",350],["048","001",348],["078","054",348],["021","023",347],["017","018",345],["094","058",344],["003","006",343],["070","094",343],["073","037",341],["067","015",339],["018","003",338],["087","037",338],["012","018",337],["044","069",336],["037","034",335],["027","024",333],["089","015",333],["064","015",331],["015","108",330],["073","038",330],["076","037",329],["025","030",327],["012","003",326],["098","033",326],["001","010",322],["048","100",321],["042","028",320],["011","034",319],["016","001",318],["052","050",315],["110","015",315],["037","099",314],["066","067",314],["030","037",313],["078","037",312],["015","028",311],["015","034",311],["032","030",307],["088","086",307],["051","015",305],["073","077",305],["081","050",305],["063","060",300],["088","015",300],["102","083",300],["040","038",299],["058","063",299],["062","061",298],["084","015",298],["021","028",297],["110","001",297],["004","015",296],["015","010",296],["065","054",294],["076","050",293],["001","006",292],["075","048",292],["093","015",292],["003","012",289],["058","057",289],["085","001",288],["012","001",286],["040","015",286],["063","064",286],["069","043",285],["072","075",285],["075","018",285],["081","037",282],["015","027",281],["034","033",281],["072","069",281],["003","018",280],["065","048",280],["103","001",280],["109","037",280],["022","027",278],["058","050",278],["068","042",278],["085","058",278],["036","040",277],["318","312",276],["017","027",274],["032","027",274],["065","066",273],["081","034",271],["082","037",271],["053","051",268],["103","003",268],["078","072",267],["099","039",267],["016","037",266],["082","081",265],["032","031",264],["063","048",263],["068","001",263],["088","037",263],["070","001",262],["071","034",262],["071","063",262],["037","058",261],["039","099",261],["057","054",261],["008","015",260],["109","041",260],["015","019",259],["027","029",259],["083","080",259],["054","055",258],["096","015",258],["024","026",257],["067","044",257],["318","058",257],["018","001",255],["043","044",255],["074","037",255],["082","086",254],["099","038",252],["019","033",251],["081","038",251],["084","050",251],["025","038",250],["026","001",247],["078","048",247],["015","097",245],["058","067",244],["097","108",244],["034","036",243],["058","028",242],["080","037",241],["037","001",240],["076","048",239],["102","080",239],["318","015",239],["001","002",238],["027","022",237],["027","023",237],["064","001",237],["064","070",237],["109","054",237],["016","022",236],["066","001",236],["042","001",235],["080","050",235],["088","038",235],["001","037",234],["023","034",234],["078","050",234],["028","022",233],["087","082",233],["039","041",231],["018","010",229],["054","043",229],["075","050",229],["077","015",228],["079","001",228],["044","015",226],["083","037",226],["010","018",225],["017","038",225],["021","037",225],["052","051",225],["103","012",225],["015","033",224],["030","093",224],["086","083",224],["073","034",223],["006","002",222],["026","058",222],["042","044",222],["061","048",221],["064","061",221],["076","077",221],["010","058",220],["021","015",220],["029","027",220],["069","034",220],["077","037",220],["079","080",220],["011","048",219],["023","058",219],["036","023",219],["109","058",219],["052","058",218],["051","058",217],["043","015",216],["023","001",215],["075","028",214],["094","060",214],["025","023",213],["004","010",212],["011","015",212],["015","002",212],["024","001",212],["073","050",212],["041","058",211],["050","052",211],["052","037",209],["059","001",209],["096","002",209],["099","042",209],["017","019",208],["100","015",208],["108","097",207],["026","093",206],["064","037",206],["073","054",206],["054","041",205],["072","028",204],["022","017",203],["079","037",203],["088","082",203],["100","050",203],["072","066",202],["070","015",201],["022","001",200],["025","037",200],["071","042",200],["051","050",199],["030","001",198],["036","001",198],["010","037",197],["047","037",197],["075","066",197],["081","083",197],["093","037",197],["063","070",196],["114","001",196],["011","001",195],["036","028",195],["071","038",195],["113","001",195],["002","006",194],["028","001",194],["029","023",194],["065","052",194],["048","051",193],["010","050",192],["044","066",191],["070","042",191],["094","063",191],["006","005",190],["013","018",190],["044","054",190],["059","015",189],["027","058",188],["052","015",188],["060","063",188],["084","085",188],["028","058",187],["044","041",187],["078","038",187],["059","066",186],["041","043",185],["101","034",184],["318","037",184],["088","089",183],["064","069",182],["089","050",182],["093","031",182],["062","015",181],["067","001",181],["084","037",181],["065","050",180],["015","017",179],["041","028",179],["056","052",179],["072","022",179],["079","050",179],["086","082",179],["017","058",178],["058","027",178],["065","069",178],["069","070",178],["075","036",178],["022","048",176],["054","052",176],["084","034",176],["084","018",175],["033","035",174],["042","040",174],["048","054",174],["013","097",173],["087","088",173],["108","013",173],["072","050",172],["060","015",171],["062","001",170],["072","074",170],["074","038",170],["099","028",170],["035","040",169],["066","037",169],["070","063",169],["083","086",169],["018","006",168],["060","001",168],["039","028",167],["073","048",167],["014","016",166],["023","020",166],["101","015",166],["024","029",165],["059","054",165],["027","001",164],["016","108",163],["041","054",162],["055","037",162],["056","050",162],["063","069",162],["068","043",162],["037","027",161],["043","028",161],["044","067",161],["109","028",161],["018","033",159],["061","001",159],["013","108",158],["049","052",158],["061","094",158],["312","058",158],["001","027",157],["074","069",157],["089","037",157],["015","048",156],["075","041",155],["035","001",154],["076","052",154],["085","015",154],["110","037",154],["004","018",153],["021","038",153],["035","038",153],["052","001",153],["063","059",153],["074","073",153],["108","001",153],["312","037",153],["016","027",152],["061","062",152],["071","036",152],["080","048",152],["318","028",152],["008","018",151],["013","016",151],["015","013",151],["058","036",151],["043","001",150],["077","075",150],["078","080",150],["081","086",150],["088","034",150],["077","069",149],["087","028",149],["102","001",149],["012","037",148],["048","028",148],["070","034",148],["075","054",148],["032","015",147],["045","011",147],["072","063",147],["001","007",146],["022","034",146],["023","036",146],["087","050",146],["088","018",146],["069","036",145],["077","054",145],["094","069",145],["015","006",144],["034","001",144],["058","043",144],["061","037",144],["063","054",144],["054","050",143],["067","041",143],["086","001",143],["093","038",143],["022","058",142],["024","032",142],["036","048",142],["058","022",142],["072","048",141],["077","050",141],["082","048",141],["038","015",140],["041","048",140],["050","015",140],["110","069",140],["114","050",140],["001","096",139],["026","029",139],["043","109",139],["045","015",139],["060","054",139],["076","034",139],["077","052",139],["109","044",139],["001","028",138],["013","001",138],["033","037",138],["050","001",138],["053","037",138],["001","018",137],["016","034",137],["030","022",137],["077","038",136],["046","037",135],["054","028",135],["024","058",134],["036","058",134],["070","038",134],["016","058",133],["007","015",132],["061","059",132],["062","037",132],["093","022",132],["094","068",132],["046","015",131],["068","028",131],["078","065",131],["087","048",131],["089","082",131],["005","010",130],["009","018",130],["016","098",130],["058","060",130],["059","056",130],["078","052",130],["062","069",129],["063","050",129],["076","068",129],["101","037",129],["025","015",128],["071","048",128],["015","050",127],["021","048",127],["041","001",127],["058","055",127],["102","015",127],["312","050",127],["015","054",126],["051","001",126],["069","038",126],["075","074",126],["042","048",125],["012","028",124],["032","028",124],["079","048",124],["082","066",124],["043","040",123],["060","037",123],["077","034",123],["084","038",123],["109","015",123],["053","054",122],["097","018",122],["016","023",121],["038","036",121],["101","048",121],["004","003",120],["020","027",120],["055","015",120],["069","028",120],["075","063",120],["082","028",120],["087","018",120],["038","040",119],["041","099",119],["088","028",119],["113","058",119],["011","037",118],["073","028",118],["074","034",118],["079","083",118],["081","054",118],["085","050",118],["115","001",118],["004","037",117],["058","069",117],["071","066",117],["072","038",117],["076","038",116],["109","069",116],["083","050",115],["085","037",115],["001","048",114],["010","011",114],["031","027",114],["049","058",114],["050","037",114],["066","054",114],["069","041",114],["071","054",114],["073","052",114],["080","018",114],["088","054",114],["056","048",113],["063","028",113],["073","063",113],["074","050",113],["063","079",112],["072","018",112],["072","034",112],["083","048",112],["058","052",111],["060","094",111],["066","015",111],["016","097",110],["023","048",110],["031","028",110],["032","001",110],["035","028",110],["078","034",110],["026","048",109],["042","109",109],["044","109",109],["059","037",109],["044","028",108],["069","063",108],["109","001",108],["026","034",107],["070","050",107],["082","050",107],["088","048",107],["028","032",106],["049","015",106],["036","022",105],["038","027",105],["054","040",105],["067","028",105],["069","054",105],["072","054",105],["073","066",105],["050","058",104],["053","056",104],["081","018",104],["102","037",104],["049","037",103],["064","048",102],["081","048",102],["312","015",102],["046","001",101],["049","001",101],["055","048",101],["060","048",101],["065","062",101],["099","058",101],["318","050",101],["033","019",100],["055","052",100],["060","052",100]];
+const LUOGHI = {"001":[45.07,7.69],"002":[45.32,8.42],"003":[45.45,8.62],"004":[44.39,7.55],"005":[44.9,8.21],"006":[44.91,8.61],"007":[45.74,7.32],"008":[43.89,8.03],"009":[44.31,8.48],"010":[44.41,8.93],"011":[44.1,9.82],"012":[45.82,8.83],"013":[45.81,9.08],"014":[46.17,9.87],"015":[45.46,9.19],"016":[45.7,9.67],"017":[45.54,10.22],"018":[45.19,9.16],"019":[45.13,10.02],"020":[45.16,10.79],"021":[46.5,11.35],"022":[46.07,11.12],"023":[45.44,10.99],"024":[45.55,11.55],"025":[46.14,12.22],"026":[45.67,12.24],"027":[45.44,12.33],"028":[45.41,11.88],"029":[45.07,11.79],"030":[46.06,13.24],"031":[45.94,13.62],"032":[45.65,13.77],"033":[45.05,9.7],"034":[44.8,10.33],"035":[44.7,10.63],"036":[44.65,10.93],"037":[44.49,11.34],"038":[44.84,11.62],"039":[44.42,12.2],"040":[44.22,12.04],"041":[43.73,12.64],"042":[43.62,13.51],"043":[43.3,13.45],"044":[42.85,13.58],"045":[44.04,10.14],"046":[43.84,10.5],"047":[43.93,10.92],"048":[43.77,11.25],"049":[43.55,10.32],"050":[43.72,10.4],"051":[43.46,11.88],"052":[43.32,11.33],"053":[42.76,11.11],"054":[43.11,12.39],"055":[42.56,12.64],"056":[42.42,12.1],"057":[42.4,12.86],"058":[41.9,12.5],"059":[41.47,12.9],"060":[41.64,13.35],"061":[41.07,14.33],"062":[41.13,14.78],"063":[40.85,14.27],"064":[40.91,14.79],"065":[40.68,14.77],"066":[42.35,13.4],"067":[42.66,13.7],"068":[42.46,14.21],"069":[42.35,14.17],"070":[41.56,14.66],"071":[41.46,15.54],"072":[41.12,16.87],"073":[40.47,17.24],"074":[40.63,17.94],"075":[40.35,18.17],"076":[40.64,15.8],"077":[40.67,16.6],"078":[39.3,16.25],"079":[38.91,16.59],"080":[38.11,15.65],"081":[38.02,12.51],"082":[38.12,13.36],"083":[38.19,15.55],"084":[37.31,13.58],"085":[37.49,14.06],"086":[37.57,14.28],"087":[37.5,15.09],"088":[36.93,14.72],"089":[37.08,15.28],"093":[45.96,12.66],"094":[41.6,14.23],"096":[45.57,8.05],"097":[45.86,9.39],"098":[45.31,9.5],"099":[44.06,12.57],"100":[43.88,11.1],"101":[39.08,17.12],"102":[38.68,16.1],"103":[45.93,8.55],"108":[45.58,9.27],"109":[43.16,13.72],"110":[41.23,16.29],"111":[39.17,8.52],"113":[40.92,9.5],"114":[40.32,9.33],"115":[39.9,8.59],"116":[39.93,9.6],"117":[39.56,8.9],"119":[39.17,8.52],"312":[40.73,8.56],"318":[39.22,9.12]};
+const MASSIMO = 3;
+const cifre = d => new Intl.NumberFormat("it-IT", { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: "always" });
+const intero = cifre(0), decimale = cifre(1);
+// verso: 1 = in cima il valore più basso, -1 = in cima il più alto
+const NUMERI = {
+  affitto: { nome: "Affitto", colonna: "Affitto al mese, 20 m²", scrivi: v => intero.format(v) + " €", verso: 1, cima: "dal meno caro",
+    spiega: "Euro al mese per 20 m², la parte di chi divide in quattro una casa da 80 m². Contratti registrati nel 2025, spese escluse. Una stanza singola costa di solito di più." },
+  tassa_statali: { nome: "Tassa media", colonna: "Tassa media, atenei statali", scrivi: v => intero.format(v) + " €", verso: 1, cima: "dalla meno cara",
+    spiega: "Euro all'anno negli atenei statali, media di tutti gli iscritti compreso chi non paga. Gli atenei non statali sono nel faccia a faccia." },
+  esonerati_ogni_100: { nome: "Chi non paga", colonna: "Non pagano tasse, su 100", scrivi: v => decimale.format(v), verso: -1, cima: "da chi ne ha di più",
+    spiega: "Quanti iscritti su 100 sono esonerati del tutto dalle tasse negli atenei statali, per reddito, borsa o altri motivi." },
+  posti_ogni_100: { nome: "Posti letto", colonna: "Posti letto ogni 100 da fuori", scrivi: v => decimale.format(v), verso: -1, cima: "da chi ne ha di più",
+    spiega: "Posti letto di enti regionali e collegi ogni 100 studenti che risiedono in un'altra provincia, pendolari compresi." },
+  borse_ogni_100: { nome: "Borse di studio", colonna: "Borse ogni 100 iscritti", scrivi: v => decimale.format(v), verso: -1, cima: "da chi ne ha di più",
+    spiega: "Borse regionali concesse ogni 100 iscritti. È una stima: il Ministero le conta per ateneo, non per città." },
+  trasporti: { nome: "Autobus e metro", colonna: "Bus e metro, posti-km a testa", scrivi: v => intero.format(v), verso: -1, cima: "da chi ne ha di più",
+    spiega: "Posti offerti da autobus, tram e metro per i chilometri percorsi in un anno, per abitante del capoluogo. Più è alto, più servizio c'è." },
+  quota_da_fuori: { nome: "Studenti da fuori", colonna: "Studenti da fuori provincia", scrivi: v => decimale.format(v) + "%", verso: -1, cima: "dalla quota più alta",
+    spiega: "Quanti studenti su 100 risiedono in un'altra provincia o all'estero. Più è alta, più la città è fatta di chi arriva da fuori." },
+};
+const scritto = (k, v) => v == null ? "n.d." : NUMERI[k].scrivi(v);
+const $ = id => document.getElementById(id);
+const crea = (tag, attributi = {}, ...figli) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attributi)) k in e && k !== "role" ? e[k] = v : e.setAttribute(k, v);
+  e.append(...figli.filter(f => f != null));
+  return e;
+};
+const stato = { numero: "affitto", inverso: false, scelte: [] };
+const trova = codice => CITTA.find(c => c.codice === codice);
+
+function cento(valore) {
+  const griglia = crea("div", { className: "cento" });
+  griglia.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < 100; i++) griglia.append(crea("i", { className: i < Math.round(valore) ? "si" : "", style: `--i:${i}` }));
+  return griglia;
+}
+function ordinate(chiave, inverso = false) {
+  const verso = NUMERI[chiave].verso * (inverso ? -1 : 1);
+  // chi non ha il dato sta sempre in fondo
+  return [...CITTA].sort((a, b) => (a[chiave] == null) - (b[chiave] == null) || verso * (a[chiave] - b[chiave]) || a.nome.localeCompare(b.nome, "it"));
+}
+
+// Le righe si creano una volta sola e poi si spostano: così il movimento è continuo e nulla si ridisegna.
+const chiavi = Object.keys(NUMERI);
+const teste = Object.fromEntries(chiavi.map(k => [k, crea("th", { role: "columnheader", scope: "col", textContent: NUMERI[k].colonna })]));
+const righe = new Map(CITTA.map(c => {
+  const casella = crea("input", { type: "checkbox", value: c.codice });
+  const barra = crea("i");
+  const celle = Object.fromEntries(chiavi.map(k => [k, crea("td", { role: "cell", textContent: scritto(k, c[k]) })]));
+  const tr = crea("tr", { role: "row" },
+    crea("th", { role: "rowheader", scope: "row" }, crea("label", { className: "nome" }, casella, crea("span", { textContent: c.nome }))),
+    crea("td", { className: "barra", "aria-hidden": "true" }, barra), ...Object.values(celle));
+  return [c.codice, { tr, casella, barra, celle, moto: null }];
+}));
+$("intestazione").append(crea("th", { role: "columnheader", scope: "col", textContent: "Provincia" }),
+  crea("td", { className: "per-barra", "aria-hidden": "true" }), ...Object.values(teste));
+
+const menoMoto = matchMedia("(prefers-reduced-motion: reduce)");
+// Ogni riga parte da dove si vede ora, anche se si stava già muovendo: si può cambiare idea a metà.
+function sposta(ordine) {
+  const tutte = [...righe.values()], alto = innerHeight, bordo = 60;
+  const prima = tutte.map(r => r.tr.getBoundingClientRect().top);
+  tutte.forEach(r => r.moto?.cancel());
+  $("righe").append(...ordine.map(c => righe.get(c.codice).tr));
+  if (menoMoto.matches) { $("righe").animate({ opacity: [.3, 1] }, 200); return; }
+  const dopo = tutte.map(r => r.tr.getBoundingClientRect().top);
+  // Chi arriva da lontano parte dal bordo dello schermo, non da mille pixel più in là.
+  const limita = y => Math.min(Math.max(y, -bordo), alto + bordo);
+  tutte.forEach((r, i) => {
+    const da = limita(prima[i]), a = limita(dopo[i]);
+    if (da === a) return;
+    r.moto = r.tr.animate({ transform: [da - dopo[i], a - dopo[i]].map(y => `translateY(${y}px)`) },
+      { duration: 500, easing: "cubic-bezier(0.32, 0.72, 0, 1)" });
+  });
+}
+
+// Sul computer ci stanno quattro colonne: tre fisse, e la quarta cambia con la scelta.
+const FISSE = ["affitto", "tassa_statali", "posti_ogni_100"];
+const classe = (k, attivo) => k === attivo ? "attiva" : FISSE.includes(k) || (k === "borse_ogni_100" && FISSE.includes(attivo)) ? "altra" : "fuori";
+
+function disegnaClassifica(muovi = true) {
+  const attivo = stato.numero, m = NUMERI[attivo], ordine = ordinate(attivo, stato.inverso);
+  const massimo = Math.max(...CITTA.map(c => c[attivo]));
+  $("spiega").textContent = m.spiega;
+  const posto = chiavi.indexOf(attivo);      // quattro per riga sul computer, due sul telefono
+  for (const [k, v] of Object.entries({ "--lato4": posto % 4, "--piano4": posto >> 2, "--lato2": posto % 2, "--piano2": posto >> 1 })) $("scelte").style.setProperty(k, v);
+  for (const k of chiavi) {
+    teste[k].className = classe(k, attivo);
+    if (k === attivo) teste[k].setAttribute("aria-sort", m.verso * (stato.inverso ? -1 : 1) > 0 ? "ascending" : "descending");
+    else teste[k].removeAttribute("aria-sort");
+  }
+  for (const c of CITTA) {
+    const r = righe.get(c.codice);
+    r.barra.style.transform = `translateX(${100 * c[attivo] / massimo - 100}%)`;
+    for (const k of chiavi) r.celle[k].className = classe(k, attivo);
+  }
+  scena.valori(Object.fromEntries(CITTA.map(c => [c.codice, c[attivo]])));
+  if (!muovi) { $("righe").append(...ordine.map(c => righe.get(c.codice).tr)); return; }
+  sposta(ordine);
+  const ultima = ordine.findLast(c => c[attivo] != null);
+  $("annuncio").textContent = `${m.colonna}: prima ${ordine[0].nome}, ${m.scrivi(ordine[0][attivo])}; ultima ${ultima.nome}, ${m.scrivi(ultima[attivo])}.`;
+}
+
+function disegnaVassoio(avviso = "") {
+  const n = stato.scelte.length;
+  $("vassoio").inert = n === 0;
+  $("confronta").disabled = n < 2;
+  // Vuoto, il vassoio scende tenendo l'ultimo testo.
+  if (n) $("scelte-fatte").textContent = stato.scelte.map(c => trova(c).nome).join(", ") + (avviso || (n === 1 ? ". Scegline almeno un'altra." : ""));
+  righe.forEach((r, codice) => { r.casella.checked = stato.scelte.includes(codice); });
+  scena.evidenzia(stato.scelte);
+  // Alcune anteprime vietano di toccare l'indirizzo: il confronto deve funzionare lo stesso.
+  try { history.replaceState(null, "", n ? "#" + stato.scelte.join("+") : location.pathname + location.search); } catch {}
+}
+
+function riga(titolo, celle) {
+  return crea("section", { className: "riga" }, crea("h3", { textContent: titolo }), ...celle);
+}
+function disegnaFaccia() {
+  const citta = stato.scelte.map(trova);
+  $("corpo").style.setProperty("--n", citta.length);
+  $("nomi").style.setProperty("--n", citta.length);
+  $("nomi").replaceChildren(...citta.map(c => crea("div", { className: "citta", textContent: c.nome })));
+  $("corpo").replaceChildren(
+    ...Object.entries(NUMERI).map(([k, m]) => riga(m.colonna, citta.map(c => {
+      // a parità di valore, stessa posizione
+      const note = [], con = CITTA.filter(x => x[k] != null);
+      if (c[k] != null) note.push(`${1 + con.filter(x => m.verso * (x[k] - c[k]) < 0).length}ª su ${con.length}, ${m.cima}`);
+      if (k === "affitto") note.push(`${cifre(2).format(c.affitto_mq)} € al m². ${intero.format(c.case_affittate)} case affittate a ${c.comuni_affitto}`);
+      if (k === "tassa_statali" && c.tassa_non_statali != null) note.push(`Atenei non statali: ${m.scrivi(c.tassa_non_statali)}`);
+      if (k === "posti_ogni_100") note.push(`${intero.format(c.posti)} posti per ${intero.format(c.da_fuori)} studenti`);
+      if (k === "trasporti") note.push(c[k] == null ? "L'Istat non rileva Urbino" : `Nel comune di ${c.comuni_trasporti}`);
+      return crea("div", {}, crea("span", { className: "nascosto", textContent: c.nome }), crea("div", { className: "cifra", textContent: scritto(k, c[k]) }),
+        k === "posti_ogni_100" ? cento(c[k]) : null,
+        ...note.map(n => crea("div", { className: "posto", textContent: n })));
+    }))),
+    riga("Atenei in provincia, con la loro tassa media", citta.map(c => crea("ul", { className: "atenei", "aria-label": c.nome }, ...c.atenei.map(a =>
+      crea("li", {}, a.nome, crea("small", { textContent:
+        `${a.tassa == null ? "tassa non disponibile" : intero.format(a.tassa) + " €"}${a.gestione === "non statale" ? ", non statale" : ""}, ${intero.format(a.studenti)} studenti` })))))));
+}
+function apri() { disegnaFaccia(); $("faccia").showModal(); scena.copri(true); $("faccia").scrollTop = 0; }
+
+$("inverti").before(...Object.entries(NUMERI).map(([k, m]) => crea("label", { className: "voce" },
+  crea("input", { type: "radio", name: "numero", value: k, checked: k === stato.numero }), crea("span", { textContent: m.nome }))));
+
+const scena = Sfondo($("scena"), {
+  testo: document.querySelector(".apertura > div"), luoghi: LUOGHI, viaggi: VIAGGI, citta: CITTA,
+  alPassaggio: codice => scena.indica(codice),
+  allaScelta: codice => righe.get(codice).casella.click(),
+});
+$("pausa").addEventListener("click", e => {
+  const ferma = e.target.textContent.startsWith("Ferma");
+  scena.pausa(ferma);
+  e.target.textContent = ferma ? "Riavvia lo sfondo" : "Ferma lo sfondo";
+});
+$("pausa").hidden = menoMoto.matches;      // chi ha chiesto meno movimento lo trova già fermo
+// Passando su una riga, o arrivandoci da tastiera, la mappa mostra da dove arrivano gli studenti di quella città.
+const codiceDi = e => e.target.closest?.("tr")?.querySelector("input")?.value ?? null;
+$("righe").addEventListener("pointerover", e => { if (e.pointerType === "mouse") scena.indica(codiceDi(e)); });
+$("righe").addEventListener("pointerleave", () => scena.indica(null));
+$("righe").addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) scena.indica(codiceDi(e)); });
+$("righe").addEventListener("focusout", () => scena.indica(null));
+$("faccia").addEventListener("close", () => scena.copri(false));
+$("scelte").addEventListener("change", e => { stato.numero = e.target.value; stato.inverso = false; disegnaClassifica(); });
+$("inverti").addEventListener("click", () => { stato.inverso = !stato.inverso; disegnaClassifica(); });
+$("righe").addEventListener("change", e => {
+  const codice = e.target.value;
+  const piena = e.target.checked && stato.scelte.length === MASSIMO;
+  if (!piena) stato.scelte = e.target.checked ? [...stato.scelte, codice] : stato.scelte.filter(c => c !== codice);
+  disegnaVassoio(piena ? `. Puoi confrontarne tre: per aggiungere ${trova(codice).nome} togline una.` : "");
+});
+$("svuota").addEventListener("click", () => { stato.scelte = []; disegnaVassoio(); $("titolo-classifica").focus({ preventScroll: true }); });
+$("confronta").addEventListener("click", apri);
+$("chiudi").addEventListener("click", () => $("faccia").close());
+$("faccia").addEventListener("click", e => { if (e.target === $("faccia")) $("faccia").close(); });
+
+// Le città scelte stanno nell'indirizzo: copiandolo si condivide il confronto.
+stato.scelte = [...new Set(location.hash.slice(1).split("+"))].filter(trova).slice(0, MASSIMO);
+disegnaClassifica(false);
+disegnaVassoio();
+if (stato.scelte.length >= 2) apri();
+</script>
+</body>
+</html>

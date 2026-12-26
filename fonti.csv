@@ -1,0 +1,14 @@
+fonte;nome;risorsa;descrizione
+mur;iscritti_anno;e76fcb62-22c5-4ff9-a425-e06f3d6f8330;Iscritti per anno accademico (totali ufficiali, usati come controllo)
+mur;iscritti_ateneo;32d26e28-a0b5-45f3-9152-6072164f3e63;Iscritti per ateneo
+mur;iscritti_residenza;eae4ee94-0797-41d2-b007-bc6dad3ef3e2;Iscritti per comune di residenza (usato per l'elenco delle province)
+mur;iscritti_provenienza;b270ef1a-c219-48b1-8399-b1458e225d39;Iscritti per provincia di residenza, provincia della sede, ateneo e gruppo disciplinare
+mur;atenei;820aefe6-0662-4656-84ec-d8859a2a3b7e;Elenco degli atenei
+mur;tasse;12f6dcbe-54a6-4738-9d0c-3fc0d749dee6;Contribuzione media per corsi di laurea 2025
+mur;borse;2e57c680-e871-474f-8bb9-2eec44dcfee2;Diritto allo studio regionale 2025: numero di interventi
+mur;posti_dsu;bb4c7a89-ba45-4c1d-9a1d-f21613057760;Diritto allo studio regionale 2025: alloggi per comune
+mur;posti_collegi;eaa8d54b-f626-46cb-8e1e-8d0aebc37096;Collegi universitari 2025: alloggi per comune
+mur;esoneri;1117797f-879b-4770-851d-b8d0aaf9e4ed;Studenti con esonero totale dalle tasse 2025, per tipo di esonero
+mur;iscritti_tasse;1b43bd86-e8d0-4937-a31f-7849e9dba61d;Iscritti per ateneo nella rilevazione sulle tasse 2025
+omi;affitti;D229;Agenzia delle entrate - OMI: locazioni di abitazioni per comune (scheda 013), anno 2025
+istat;trasporti;https://www.istat.it/wp-content/uploads/2026/09/TAVOLE_AMBURB_2024.zip;Istat, Ambiente urbano 2024: posti-km del trasporto pubblico per abitante (tavola 9.1)

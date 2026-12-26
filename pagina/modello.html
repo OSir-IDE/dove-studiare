@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dove studiare: 41 città universitarie a confronto</title>
+<meta name="description" content="Affitti, tasse, borse di studio, posti letto e trasporti in 41 province universitarie italiane, da dati pubblici ufficiali.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://osir-ide.github.io/dove-studiare/">
+<meta property="og:title" content="Dove studiare: 41 città universitarie a confronto">
+<meta property="og:description" content="Affitti, tasse, borse di studio, posti letto e trasporti in 41 province universitarie italiane, da dati pubblici ufficiali.">
+<meta property="og:image" content="https://osir-ide.github.io/dove-studiare/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="L'Italia vista dall'alto all'alba, con le scie degli studenti che si spostano fra le province.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1338'/%3E%3Cpath d='M6 24Q12 6 25 9' fill='none' stroke='%23ff9a76' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='25' cy='9' r='4' fill='%23ffe14d'/%3E%3C/svg%3E">
+<style>
+:root {
+  color-scheme: dark;
+  --fondo: #0d1338; --testo: #f2f3ff; --tenue: #b3b9e2; --linea: #2c3570;
+  --luce: #ff9a76; --vuoto: #2b346e; --evid: #ffe14d; --su-evid: #0d1338; --fascia: #19204f;
+  --scorri: cubic-bezier(0.32, 0.72, 0, 1); --esci: cubic-bezier(0.23, 1, 0.32, 1);
+  --titoli: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif;
+}
+* { box-sizing: border-box; }
+/* Il posto della barra di scorrimento resta riservato: aprendo il confronto la pagina non salta. */
+html { scrollbar-gutter: stable; scroll-padding-bottom: 8rem; }
+html:has(dialog[open]) { overflow: hidden; }
+body { margin: 0; background: #070b2a; color: var(--testo); font: 1rem/1.5 system-ui, "Segoe UI", sans-serif; }
+/* La scena sta ferma dietro la pagina; i contenuti ci scorrono sopra */
+#scena { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+.apertura, main, footer { position: relative; pointer-events: none; }
+.apertura > *, main > *, footer > * { pointer-events: auto; }
+.largo { padding-inline: 1.5rem; }
+.pannello { background: var(--fondo); border: 1px solid var(--linea); border-radius: 14px; box-shadow: 0 24px 80px rgb(3 5 25 / .55); }
+h1, h2, h3, .cifra { font-family: var(--titoli); line-height: 1.1; text-wrap: balance; margin: 0; }
+p { margin: 0; max-width: 68ch; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.salta { position: absolute; left: 1rem; top: .5rem; z-index: 5; padding: .6rem 1rem; background: var(--luce); color: var(--fondo); }
+.salta:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+
+.apertura { min-height: 100svh; padding: clamp(3.5rem, 13vh, 8rem) clamp(1.25rem, 5vw, 5rem) 3rem; pointer-events: none; }
+.apertura > div { max-width: 40rem; pointer-events: none; }
+.apertura a, .apertura button { pointer-events: auto; }
+h1 { font-size: clamp(3.2rem, 8.6vw, 7.5rem); line-height: .95; letter-spacing: -.02em; }
+.apertura p { margin-top: 1.5rem; font-size: clamp(1.1rem, 1.5vw, 1.3rem); max-width: 32ch; text-shadow: 0 1px 12px rgb(5 8 34 / .9); }
+.vai { display: inline-block; margin-top: 2rem; padding: .85rem 1.5rem; background: var(--evid); color: var(--su-evid); font-weight: 650; text-decoration: none; border-radius: 8px; transition: transform 140ms var(--esci); }
+.vai:active { transform: scale(.97); }
+.chiave { position: absolute; left: clamp(1.25rem, 5vw, 5rem); bottom: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; font-size: .95rem; }
+.apertura .chiave p { margin: 0; font-size: inherit; max-width: 46ch; }
+.chiave button { background: rgb(13 19 56 / .75); border-color: #7f89c9; }
+
+/* Cento studenti, e quanti trovano un letto */
+.cento { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; max-width: 9.5rem; }
+.cento i { aspect-ratio: 1; border-radius: 2px; background: var(--vuoto); }
+.cento i.si { background: var(--luce); }
+
+/* Scelta del numero */
+.confronto h2 { scroll-margin-top: 3rem; }
+.confronto { padding-block: clamp(1.25rem, 3vw, 2rem); }
+.comandi h2 { font-size: 1.6rem; }
+fieldset { border: 0; padding: 0; margin: 1rem 0 0; min-width: 0; }
+legend { padding: 0; margin-bottom: .5rem; color: var(--tenue); }
+/* Otto caselle uguali, sette numeri e il pulsante per invertire: il fondo colorato scivola dall'una all'altra */
+.voci { --colonne: 4; border: 1px solid var(--linea); position: relative; display: grid; grid-template-columns: repeat(var(--colonne), 1fr); grid-auto-rows: 1fr; max-width: 44rem; background: var(--fascia); border-radius: 8px; }
+.cursore { position: absolute; top: 0; left: 0; width: calc(100% / var(--colonne)); height: calc(100% * var(--colonne) / 8); border-radius: 8px; background: var(--luce);
+  transform: translate(calc(100% * var(--lato4)), calc(100% * var(--piano4))); transition: transform 350ms var(--scorri); }
+.voce { position: relative; display: grid; }
+.voce input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.voci button { position: relative; border: 0; border-radius: 8px; padding: .5rem; font-size: .95rem; color: var(--tenue); text-decoration: underline; text-underline-offset: .2em; }
+.voce span { display: grid; place-content: center; padding: .75rem .4rem; text-align: center; border-radius: 8px; transition: color 200ms ease; }
+.voce input:checked + span { color: var(--fondo); }
+.voce input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
+.spiega { margin-block: 1rem; min-height: 3em; color: var(--tenue); }
+button { font: inherit; color: inherit; background: none; border: 1px solid var(--linea); border-radius: 6px; padding: .55rem 1rem; min-height: 2.75rem; cursor: pointer; transition: transform 140ms var(--esci), border-color 140ms ease; }
+button:active { transform: scale(.97); }
+
+/* Classifica */
+/* Righe a griglia: così si possono spostare con transform in tutti i browser. I ruoli ARIA tengono la tabella leggibile. */
+table, thead, tbody { display: block; }
+table { font-variant-numeric: tabular-nums; }
+tbody { overflow-anchor: none; }
+tr { display: grid; grid-template-columns: 9.5rem 1fr repeat(4, 5.1rem); column-gap: .9rem; align-items: center; background: var(--fondo); border-bottom: 1px solid var(--linea); }
+tbody tr { position: relative; }
+tr:has(input:checked) { z-index: 1; }
+th, td { padding: 0; text-align: right; font-weight: 400; }
+th:first-child { text-align: left; }
+thead { position: sticky; top: 0; z-index: 2; background: var(--fondo); }
+thead tr { padding-block: .6rem; align-items: end; font-size: .875rem; line-height: 1.25; color: var(--tenue); }
+.attiva { font-weight: 650; color: var(--testo); }
+tbody .altra { color: var(--tenue); }
+.barra { height: 12px; overflow: hidden; border-radius: 0 4px 4px 0; }
+.barra i { display: block; height: 100%; background: var(--luce); border-radius: 0 4px 4px 0; transform: translateX(-100%); transition: transform 500ms var(--scorri); }
+.nome { display: flex; align-items: center; gap: .7rem; min-height: 2.75rem; cursor: pointer; }
+.nome input { appearance: none; width: 1.25rem; height: 1.25rem; margin: 0; flex: none; display: grid; place-items: center; border: 1.5px solid #8f99d8; border-radius: 4px; }
+.nome input::before { content: ""; width: .75rem; height: .75rem; clip-path: polygon(14% 44%, 0 60%, 38% 95%, 100% 18%, 85% 5%, 37% 65%); }
+.nome input:checked { background: var(--evid); border-color: var(--evid); }
+.nome input:checked::before { background: var(--su-evid); }
+/* Evidenziatore: il tratto parte da sinistra */
+.nome span { position: relative; isolation: isolate; padding: .05rem .3rem; margin-left: -.3rem; transition: color 200ms ease; }
+.nome span::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--evid); transform: scaleX(0); transform-origin: left; transition: transform 240ms var(--esci); }
+.nome input:checked + span { color: var(--su-evid); }
+.nome input:checked + span::before { transform: none; }
+
+/* Vassoio con le città evidenziate */
+.vassoio { position: fixed; inset: auto 0 0; z-index: 3; background: var(--evid); color: var(--su-evid); transition: transform 350ms var(--scorri), visibility 350ms; }
+.vassoio[inert] { transform: translateY(100%); visibility: hidden; }
+.vassoio .largo { max-width: 68rem; margin-inline: auto; display: flex; align-items: center; gap: .75rem 1rem; padding-block: .75rem; }
+.vassoio p { flex: 1; max-width: none; line-height: 1.3; }
+.vassoio button, .testa button { border-color: currentColor; }
+.vassoio .principale { background: var(--su-evid); color: #fff; font-weight: 650; }
+.vassoio button:disabled { opacity: .55; cursor: not-allowed; }
+.vassoio :focus-visible, .testa :focus-visible { outline-color: var(--su-evid); }
+
+/* Faccia a faccia: il foglio sale dal vassoio e la sua testata ne continua il giallo */
+dialog { position: fixed; inset: auto 0 0; width: min(68rem, 100%); max-width: 100%; max-height: 92dvh; margin: 0 auto; border: 0; padding: 0; overflow: auto; overscroll-behavior: contain; background: var(--fondo); color: var(--testo);
+  transform: translateY(100%); transition: transform 450ms var(--scorri), opacity 200ms ease, display 450ms allow-discrete, overlay 450ms allow-discrete; }
+dialog[open] { transform: none; }
+dialog:not([open]) { pointer-events: none; }
+dialog::backdrop { background: rgb(5 8 30 / .72); opacity: 0; transition: opacity 300ms ease, display 450ms allow-discrete, overlay 450ms allow-discrete; }
+dialog[open]::backdrop { opacity: 1; }
+@starting-style {
+  dialog[open] { transform: translateY(100%); }
+  dialog[open]::backdrop { opacity: 0; }
+}
+.testa { position: sticky; top: 0; z-index: 1; background: var(--evid); color: var(--su-evid); padding: .75rem 1.25rem 1rem; }
+.testa > div:first-child { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .5rem; }
+.testa h2 { font: inherit; }
+.colonne { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 1.25rem; }
+.citta { font: clamp(1.15rem, 4.5vw, 1.8rem)/1.1 var(--titoli); overflow-wrap: anywhere; }
+.corpo { padding: 0 1.25rem 1.5rem; }
+.riga { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: .25rem 1.25rem; padding-block: 1.1rem; }
+.riga + .riga { border-top: 1px solid var(--linea); }
+.riga h3 { grid-column: 1 / -1; font: inherit; color: var(--tenue); margin-bottom: .25rem; }
+.cifra { font-size: clamp(1.6rem, 6vw, 2.4rem); font-variant-numeric: tabular-nums; }
+.posto { font-size: .9rem; line-height: 1.35; color: var(--tenue); }
+.riga .cento { margin-block: .5rem .75rem; }
+.atenei { list-style: none; margin: 0; padding: 0; font-size: .95rem; line-height: 1.35; }
+.atenei li { margin-bottom: .7rem; overflow-wrap: anywhere; }
+.atenei small { display: block; font-size: .875rem; color: var(--tenue); }
+
+.note { margin-block: 2rem 8rem; padding-block: 2rem; }
+main { padding-top: 12vh; }
+.confronto, .note { width: min(47rem, 100% - 1.5rem); margin-inline: auto; }
+.note h2 { font-size: 1.6rem; }
+.note dl { margin: 1.25rem 0; display: grid; gap: 1rem 3rem; }
+.note dt { font-weight: 650; }
+.note dd { margin: .15rem 0 0; color: var(--tenue); max-width: 60ch; }
+.note a { color: var(--luce); }
+.nascosto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[hidden], .fuori { display: none !important; }
+
+@media (min-width: 48rem) {
+  .note dl { grid-template-columns: 1fr 1fr; }
+}
+/* Sul computer la classifica sta a sinistra e la mappa resta visibile accanto */
+@media (min-width: 68.75rem) { .confronto, .note { margin-inline: 2.5rem auto; } }
+@media (max-width: 47.99rem) {
+  .confronto, .note { padding-inline: 1rem; }
+  .apertura { padding-top: 3.25rem; }
+  .chiave { left: 0; right: 0; bottom: 0; padding: 3rem 1.25rem 1.25rem; background: linear-gradient(transparent, #070b2a 2.75rem); }
+  .altra { display: none; }
+  tr { grid-template-columns: minmax(0, 9.5rem) 1fr 4.4rem; column-gap: .75rem; }
+  thead tr { grid-template-columns: 1fr auto; }
+  thead .per-barra { display: none; }
+  .voci { --colonne: 2; }
+  .cursore { transform: translate(calc(100% * var(--lato2)), calc(100% * var(--piano2))); }
+  .vassoio .largo { flex-wrap: wrap; }
+  .vassoio p { flex-basis: 100%; }
+  .vassoio .principale { flex: 1; }
+  .riga, .colonne { column-gap: .75rem; }
+}
+@media (hover: hover) and (pointer: fine) {
+  tbody tr:hover { background: var(--fascia); }
+  button:hover { border-color: var(--luce); }
+}
+/* Chi ha chiesto meno movimento vede solo dissolvenze */
+@media (prefers-reduced-motion: reduce) {
+  .cursore, .barra i, .nome span::before, .vassoio, .vai, button { transition: none; }
+  button:active, .vai:active { transform: none; }
+  dialog { transform: none; opacity: 0; transition: opacity 200ms ease, display 200ms allow-discrete, overlay 200ms allow-discrete; }
+  dialog[open] { opacity: 1; }
+  @starting-style { dialog[open] { transform: none; opacity: 0; } }
+}
+/* Contrasto elevato di Windows: i colori portano un dato, quindi restano */
+@media (forced-colors: active) {
+  .barra i, .cento i, .cursore, .nome span::before, .nome input { forced-color-adjust: none; }
+  .voce input:checked + span { forced-color-adjust: none; }
+  .vassoio, dialog { border-top: 2px solid; }
+}
+</style>
+</head>
+<body>
+<a class="salta" href="#titolo-classifica">Vai al confronto</a>
+<canvas id="scena" aria-hidden="true"></canvas>
+<header class="apertura">
+  <div>
+    <h1>Dove studiare fuori casa</h1>
+    <p>Affitti, tasse, borse e posti letto in 41 province italiane, da dati pubblici ufficiali.</p>
+    <a class="vai" href="#titolo-classifica">Confronta le città</a>
+  </div>
+  <div class="chiave">
+    <p>Ogni scia sono circa 600 studenti iscritti in una provincia diversa da quella di residenza.</p>
+    <button type="button" id="pausa">Ferma lo sfondo</button>
+  </div>
+</header>
+
+<main>
+  <section class="largo pannello confronto" aria-labelledby="titolo-classifica">
+    <h2 id="titolo-classifica" tabindex="-1">Confronta le città</h2>
+    <fieldset><legend>Metti in ordine per</legend><div class="voci" id="scelte"><div class="cursore"></div><button type="button" id="inverti">Inverti l'ordine</button></div></fieldset>
+    <p class="spiega" id="spiega"></p>
+    <p class="nascosto" id="annuncio" role="status"></p>
+    <table role="table" aria-label="Le 41 province con almeno 5.000 studenti da fuori">
+      <thead role="rowgroup"><tr role="row" id="intestazione"></tr></thead>
+      <tbody role="rowgroup" id="righe"></tbody>
+    </table>
+    <noscript><p>Per vedere il confronto serve JavaScript.</p></noscript>
+  </section>
+  <div class="vassoio" id="vassoio" inert>
+    <div class="largo">
+      <p id="scelte-fatte" role="status"></p>
+      <button type="button" class="principale" id="confronta">Confronta</button>
+      <button type="button" id="svuota">Svuota</button>
+    </div>
+  </div>
+</main>
+
+<footer class="largo pannello note">
+  <h2>Come leggere i numeri</h2>
+  <dl>
+    <div><dt>Ogni voce è una provincia</dt><dd>Cosenza comprende l'Università della Calabria, che ha sede a Rende. Ci sono le province con almeno 5.000 studenti da fuori nel 2025/2026.</dd></div>
+    <div><dt>«Da fuori» non vuol dire fuorisede</dt><dd>Sappiamo dove uno studente ha la residenza, non dove vive. Nel conto ci sono anche i pendolari e chi viene dall'estero.</dd></div>
+    <div><dt>I posti letto non sono tutti</dt><dd>Contiamo quelli degli enti regionali per il diritto allo studio e dei collegi universitari, al 1° novembre 2025. Mancano le residenze degli atenei e quelle private.</dd></div>
+    <div><dt>La tassa è una media</dt><dd>Riguarda tutti gli iscritti ai corsi di laurea nel 2024/2025, compreso chi non paga. Quanto pagheresti tu dipende dal tuo ISEE.</dd></div>
+    <div><dt>Le borse sono una stima</dt><dd>Il Ministero le conta per ateneo, non per città. Se un ateneo ha più sedi usiamo la stessa quota per tutte. Sono solo borse regionali, del 2024/2025.</dd></div>
+    <div><dt>L'affitto non è il prezzo di una stanza</dt><dd>È il canone medio al m² delle case affittate per intero con un contratto registrato nel 2025, moltiplicato per 20 m²: la parte di chi divide in quattro una casa da 80 m². Una stanza singola negli annunci costa di solito di più, e le spese sono escluse. Serve a confrontare le città, non a fare il bilancio.</dd></div>
+    <div><dt>In quali comuni</dt><dd>Affitti e trasporti sono del capoluogo, non di tutta la provincia. Per gli affitti contiamo Rende con Cosenza, Fisciano e Baronissi con Salerno, Urbino al posto di Pesaro, Forlì insieme a Cesena.</dd></div>
+    <div><dt>Chi non paga le tasse</dt><dd>Studenti degli atenei statali esonerati del tutto nel 2024/2025, soprattutto per reddito o perché hanno la borsa. Se un ateneo ha più sedi usiamo la stessa quota per tutte.</dd></div>
+    <div><dt>Autobus, tram e metro</dt><dd>Posti offerti moltiplicati per i chilometri percorsi, per abitante, nel 2024. Treni esclusi. Non dice se le corse sono puntuali o passano vicino all'ateneo. Per Urbino il dato non c'è.</dd></div>
+    <div><dt>Dati provvisori e incompleti</dt><dd>Gli iscritti 2025/2026 sono provvisori. Il Ministero esclude le università telematiche e i gruppi con meno di 5 studenti: manca circa il 3% degli iscritti.</dd></div>
+  </dl>
+  <p>Fonti: Ministero dell'Università e della Ricerca, <a href="https://dati-ustat.mur.gov.it">portale dei dati dell'istruzione superiore</a> (licenza <a href="https://www.dati.gov.it/iodl/2.0/">IODL 2.0</a>); per gli affitti «Agenzia delle entrate – OMI», <a href="https://catalogodatiomi.agenziaentrate.gov.it/catalogo-omi-be-rest/">Catalogo dati OMI</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>); per i trasporti Istat, <a href="https://www.istat.it/comunicato-stampa/ambiente-urbano-anno-2024/">Ambiente urbano 2024</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>). I numeri sono rielaborati.</p>
+  <p>I calcoli e il codice sono pubblici <a href="https://github.com/OSir-IDE/dove-studiare">su GitHub</a>.</p>
+</footer>
+
+<dialog id="faccia" aria-labelledby="titolo-faccia">
+  <div class="testa">
+    <div><h2 id="titolo-faccia">Faccia a faccia</h2><button type="button" id="chiudi">Chiudi</button></div>
+    <div class="colonne" id="nomi"></div>
+  </div>
+  <div class="corpo" id="corpo"></div>
+</dialog>
+
+<script>
+/*SFONDO*/
+</script>
+<script>
+const CITTA = /*DATI*/null;
+const VIAGGI = /*VIAGGI*/null;
+const LUOGHI = /*LUOGHI*/null;
+const MASSIMO = 3;
+const cifre = d => new Intl.NumberFormat("it-IT", { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: "always" });
+const intero = cifre(0), decimale = cifre(1);
+// verso: 1 = in cima il valore più basso, -1 = in cima il più alto
+const NUMERI = {
+  affitto: { nome: "Affitto", colonna: "Affitto al mese, 20 m²", scrivi: v => intero.format(v) + " €", verso: 1, cima: "dal meno caro",
+    spiega: "Euro al mese per 20 m², la parte di chi divide in quattro una casa da 80 m². Contratti registrati nel 2025, spese escluse. Una stanza singola costa di solito di più." },
+  tassa_statali: { nome: "Tassa media", colonna: "Tassa media, atenei statali", scrivi: v => intero.format(v) + " €", verso: 1, cima: "dalla meno cara",
+    spiega: "Euro all'anno negli atenei statali, media di tutti gli iscritti compreso chi non paga. Gli atenei non statali sono nel faccia a faccia." },
+  esonerati_ogni_100: { nome: "Chi non paga", colonna: "Non pagano tasse, su 100", scrivi: v => decimale.format(v), verso: -1, cima: "da chi ne ha di più",
+    spiega: "Quanti iscritti su 100 sono esonerati del tutto dalle tasse negli atenei statali, per reddito, borsa o altri motivi." },
+  posti_ogni_100: { nome: "Posti letto", colonna: "Posti letto ogni 100 da fuori", scrivi: v => decimale.format(v), verso: -1, cima: "da chi ne ha di più",
+    spiega: "Posti letto di enti regionali e collegi ogni 100 studenti che risiedono in un'altra provincia, pendolari compresi." },
+  borse_ogni_100: { nome: "Borse di studio", colonna: "Borse ogni 100 iscritti", scrivi: v => decimale.format(v), verso: -1, cima: "da chi ne ha di più",
+    spiega: "Borse regionali concesse ogni 100 iscritti. È una stima: il Ministero le conta per ateneo, non per città." },
+  trasporti: { nome: "Autobus e metro", colonna: "Bus e metro, posti-km a testa", scrivi: v => intero.format(v), verso: -1, cima: "da chi ne ha di più",
+    spiega: "Posti offerti da autobus, tram e metro per i chilometri percorsi in un anno, per abitante del capoluogo. Più è alto, più servizio c'è." },
+  quota_da_fuori: { nome: "Studenti da fuori", colonna: "Studenti da fuori provincia", scrivi: v => decimale.format(v) + "%", verso: -1, cima: "dalla quota più alta",
+    spiega: "Quanti studenti su 100 risiedono in un'altra provincia o all'estero. Più è alta, più la città è fatta di chi arriva da fuori." },
+};
+const scritto = (k, v) => v == null ? "n.d." : NUMERI[k].scrivi(v);
+const $ = id => document.getElementById(id);
+const crea = (tag, attributi = {}, ...figli) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attributi)) k in e && k !== "role" ? e[k] = v : e.setAttribute(k, v);
+  e.append(...figli.filter(f => f != null));
+  return e;
+};
+const stato = { numero: "affitto", inverso: false, scelte: [] };
+const trova = codice => CITTA.find(c => c.codice === codice);
+
+function cento(valore) {
+  const griglia = crea("div", { className: "cento" });
+  griglia.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < 100; i++) griglia.append(crea("i", { className: i < Math.round(valore) ? "si" : "", style: `--i:${i}` }));
+  return griglia;
+}
+function ordinate(chiave, inverso = false) {
+  const verso = NUMERI[chiave].verso * (inverso ? -1 : 1);
+  // chi non ha il dato sta sempre in fondo
+  return [...CITTA].sort((a, b) => (a[chiave] == null) - (b[chiave] == null) || verso * (a[chiave] - b[chiave]) || a.nome.localeCompare(b.nome, "it"));
+}
+
+// Le righe si creano una volta sola e poi si spostano: così il movimento è continuo e nulla si ridisegna.
+const chiavi = Object.keys(NUMERI);
+const teste = Object.fromEntries(chiavi.map(k => [k, crea("th", { role: "columnheader", scope: "col", textContent: NUMERI[k].colonna })]));
+const righe = new Map(CITTA.map(c => {
+  const casella = crea("input", { type: "checkbox", value: c.codice });
+  const barra = crea("i");
+  const celle = Object.fromEntries(chiavi.map(k => [k, crea("td", { role: "cell", textContent: scritto(k, c[k]) })]));
+  const tr = crea("tr", { role: "row" },
+    crea("th", { role: "rowheader", scope: "row" }, crea("label", { className: "nome" }, casella, crea("span", { textContent: c.nome }))),
+    crea("td", { className: "barra", "aria-hidden": "true" }, barra), ...Object.values(celle));
+  return [c.codice, { tr, casella, barra, celle, moto: null }];
+}));
+$("intestazione").append(crea("th", { role: "columnheader", scope: "col", textContent: "Provincia" }),
+  crea("td", { className: "per-barra", "aria-hidden": "true" }), ...Object.values(teste));
+
+const menoMoto = matchMedia("(prefers-reduced-motion: reduce)");
+// Ogni riga parte da dove si vede ora, anche se si stava già muovendo: si può cambiare idea a metà.
+function sposta(ordine) {
+  const tutte = [...righe.values()], alto = innerHeight, bordo = 60;
+  const prima = tutte.map(r => r.tr.getBoundingClientRect().top);
+  tutte.forEach(r => r.moto?.cancel());
+  $("righe").append(...ordine.map(c => righe.get(c.codice).tr));
+  if (menoMoto.matches) { $("righe").animate({ opacity: [.3, 1] }, 200); return; }
+  const dopo = tutte.map(r => r.tr.getBoundingClientRect().top);
+  // Chi arriva da lontano parte dal bordo dello schermo, non da mille pixel più in là.
+  const limita = y => Math.min(Math.max(y, -bordo), alto + bordo);
+  tutte.forEach((r, i) => {
+    const da = limita(prima[i]), a = limita(dopo[i]);
+    if (da === a) return;
+    r.moto = r.tr.animate({ transform: [da - dopo[i], a - dopo[i]].map(y => `translateY(${y}px)`) },
+      { duration: 500, easing: "cubic-bezier(0.32, 0.72, 0, 1)" });
+  });
+}
+
+// Sul computer ci stanno quattro colonne: tre fisse, e la quarta cambia con la scelta.
+const FISSE = ["affitto", "tassa_statali", "posti_ogni_100"];
+const classe = (k, attivo) => k === attivo ? "attiva" : FISSE.includes(k) || (k === "borse_ogni_100" && FISSE.includes(attivo)) ? "altra" : "fuori";
+
+function disegnaClassifica(muovi = true) {
+  const attivo = stato.numero, m = NUMERI[attivo], ordine = ordinate(attivo, stato.inverso);
+  const massimo = Math.max(...CITTA.map(c => c[attivo]));
+  $("spiega").textContent = m.spiega;
+  const posto = chiavi.indexOf(attivo);      // quattro per riga sul computer, due sul telefono
+  for (const [k, v] of Object.entries({ "--lato4": posto % 4, "--piano4": posto >> 2, "--lato2": posto % 2, "--piano2": posto >> 1 })) $("scelte").style.setProperty(k, v);
+  for (const k of chiavi) {
+    teste[k].className = classe(k, attivo);
+    if (k === attivo) teste[k].setAttribute("aria-sort", m.verso * (stato.inverso ? -1 : 1) > 0 ? "ascending" : "descending");
+    else teste[k].removeAttribute("aria-sort");
+  }
+  for (const c of CITTA) {
+    const r = righe.get(c.codice);
+    r.barra.style.transform = `translateX(${100 * c[attivo] / massimo - 100}%)`;
+    for (const k of chiavi) r.celle[k].className = classe(k, attivo);
+  }
+  scena.valori(Object.fromEntries(CITTA.map(c => [c.codice, c[attivo]])));
+  if (!muovi) { $("righe").append(...ordine.map(c => righe.get(c.codice).tr)); return; }
+  sposta(ordine);
+  const ultima = ordine.findLast(c => c[attivo] != null);
+  $("annuncio").textContent = `${m.colonna}: prima ${ordine[0].nome}, ${m.scrivi(ordine[0][attivo])}; ultima ${ultima.nome}, ${m.scrivi(ultima[attivo])}.`;
+}
+
+function disegnaVassoio(avviso = "") {
+  const n = stato.scelte.length;
+  $("vassoio").inert = n === 0;
+  $("confronta").disabled = n < 2;
+  // Vuoto, il vassoio scende tenendo l'ultimo testo.
+  if (n) $("scelte-fatte").textContent = stato.scelte.map(c => trova(c).nome).join(", ") + (avviso || (n === 1 ? ". Scegline almeno un'altra." : ""));
+  righe.forEach((r, codice) => { r.casella.checked = stato.scelte.includes(codice); });
+  scena.evidenzia(stato.scelte);
+  // Alcune anteprime vietano di toccare l'indirizzo: il confronto deve funzionare lo stesso.
+  try { history.replaceState(null, "", n ? "#" + stato.scelte.join("+") : location.pathname + location.search); } catch {}
+}
+
+function riga(titolo, celle) {
+  return crea("section", { className: "riga" }, crea("h3", { textContent: titolo }), ...celle);
+}
+function disegnaFaccia() {
+  const citta = stato.scelte.map(trova);
+  $("corpo").style.setProperty("--n", citta.length);
+  $("nomi").style.setProperty("--n", citta.length);
+  $("nomi").replaceChildren(...citta.map(c => crea("div", { className: "citta", textContent: c.nome })));
+  $("corpo").replaceChildren(
+    ...Object.entries(NUMERI).map(([k, m]) => riga(m.colonna, citta.map(c => {
+      // a parità di valore, stessa posizione
+      const note = [], con = CITTA.filter(x => x[k] != null);
+      if (c[k] != null) note.push(`${1 + con.filter(x => m.verso * (x[k] - c[k]) < 0).length}ª su ${con.length}, ${m.cima}`);
+      if (k === "affitto") note.push(`${cifre(2).format(c.affitto_mq)} € al m². ${intero.format(c.case_affittate)} case affittate a ${c.comuni_affitto}`);
+      if (k === "tassa_statali" && c.tassa_non_statali != null) note.push(`Atenei non statali: ${m.scrivi(c.tassa_non_statali)}`);
+      if (k === "posti_ogni_100") note.push(`${intero.format(c.posti)} posti per ${intero.format(c.da_fuori)} studenti`);
+      if (k === "trasporti") note.push(c[k] == null ? "L'Istat non rileva Urbino" : `Nel comune di ${c.comuni_trasporti}`);
+      return crea("div", {}, crea("span", { className: "nascosto", textContent: c.nome }), crea("div", { className: "cifra", textContent: scritto(k, c[k]) }),
+        k === "posti_ogni_100" ? cento(c[k]) : null,
+        ...note.map(n => crea("div", { className: "posto", textContent: n })));
+    }))),
+    riga("Atenei in provincia, con la loro tassa media", citta.map(c => crea("ul", { className: "atenei", "aria-label": c.nome }, ...c.atenei.map(a =>
+      crea("li", {}, a.nome, crea("small", { textContent:
+        `${a.tassa == null ? "tassa non disponibile" : intero.format(a.tassa) + " €"}${a.gestione === "non statale" ? ", non statale" : ""}, ${intero.format(a.studenti)} studenti` })))))));
+}
+function apri() { disegnaFaccia(); $("faccia").showModal(); scena.copri(true); $("faccia").scrollTop = 0; }
+
+$("inverti").before(...Object.entries(NUMERI).map(([k, m]) => crea("label", { className: "voce" },
+  crea("input", { type: "radio", name: "numero", value: k, checked: k === stato.numero }), crea("span", { textContent: m.nome }))));
+
+const scena = Sfondo($("scena"), {
+  testo: document.querySelector(".apertura > div"), luoghi: LUOGHI, viaggi: VIAGGI, citta: CITTA,
+  alPassaggio: codice => scena.indica(codice),
+  allaScelta: codice => righe.get(codice).casella.click(),
+});
+$("pausa").addEventListener("click", e => {
+  const ferma = e.target.textContent.startsWith("Ferma");
+  scena.pausa(ferma);
+  e.target.textContent = ferma ? "Riavvia lo sfondo" : "Ferma lo sfondo";
+});
+$("pausa").hidden = menoMoto.matches;      // chi ha chiesto meno movimento lo trova già fermo
+// Passando su una riga, o arrivandoci da tastiera, la mappa mostra da dove arrivano gli studenti di quella città.
+const codiceDi = e => e.target.closest?.("tr")?.querySelector("input")?.value ?? null;
+$("righe").addEventListener("pointerover", e => { if (e.pointerType === "mouse") scena.indica(codiceDi(e)); });
+$("righe").addEventListener("pointerleave", () => scena.indica(null));
+$("righe").addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) scena.indica(codiceDi(e)); });
+$("righe").addEventListener("focusout", () => scena.indica(null));
+$("faccia").addEventListener("close", () => scena.copri(false));
+$("scelte").addEventListener("change", e => { stato.numero = e.target.value; stato.inverso = false; disegnaClassifica(); });
+$("inverti").addEventListener("click", () => { stato.inverso = !stato.inverso; disegnaClassifica(); });
+$("righe").addEventListener("change", e => {
+  const codice = e.target.value;
+  const piena = e.target.checked && stato.scelte.length === MASSIMO;
+  if (!piena) stato.scelte = e.target.checked ? [...stato.scelte, codice] : stato.scelte.filter(c => c !== codice);
+  disegnaVassoio(piena ? `. Puoi confrontarne tre: per aggiungere ${trova(codice).nome} togline una.` : "");
+});
+$("svuota").addEventListener("click", () => { stato.scelte = []; disegnaVassoio(); $("titolo-classifica").focus({ preventScroll: true }); });
+$("confronta").addEventListener("click", apri);
+$("chiudi").addEventListener("click", () => $("faccia").close());
+$("faccia").addEventListener("click", e => { if (e.target === $("faccia")) $("faccia").close(); });
+
+// Le città scelte stanno nell'indirizzo: copiandolo si condivide il confronto.
+stato.scelte = [...new Set(location.hash.slice(1).split("+"))].filter(trova).slice(0, MASSIMO);
+disegnaClassifica(false);
+disegnaVassoio();
+if (stato.scelte.length >= 2) apri();
+</script>
+</body>
+</html>
