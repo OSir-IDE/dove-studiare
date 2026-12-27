@@ -69,7 +69,7 @@ const Sfondo = (() => {
     function inquadratura(s) {
       const largo = L >= 1100, accanto = L > H * 1.15, t = morbido(s);
       const fuoco = Math.min(1.25 * H, 2.1 * L);
-      const libero = largo ? L - 820 : L;              // lo spazio accanto alla classifica
+      const libero = largo ? L - (L >= 1360 ? 868 : 820) : L;              // lo spazio accanto alla classifica
       const lontano = largo ? Math.max(fuoco * 1330 / (H * .92), fuoco * 1120 / libero) : 2300;
       return {
         fuoco, distanza: misto(accanto ? 1760 : 2250, lontano, t), alzo: misto(33, largo ? 72 : 60, t) * RAD,
@@ -222,7 +222,7 @@ const Sfondo = (() => {
     }
     function nomi(accese) {
       const base = accese.size ? [...accese] : ["015", "058", "037", "063", "001", "082"].slice(0, L < 700 ? 4 : 6);
-      g.font = `600 ${L < 700 ? 13 : 15}px system-ui, "Segoe UI", sans-serif`; g.textBaseline = "middle";
+      g.font = `600 ${L < 700 ? 13 : 15}px "Titillium Web", "Segoe UI", sans-serif`; g.textBaseline = "middle";
       for (const codice of base) {
         const l = perCodice[codice]; if (!l) continue;
         const w = g.measureText(l.nome).width, x = Math.min(l.x + 13, L - w - 10), y = l.y - 13;
@@ -273,7 +273,7 @@ const Sfondo = (() => {
     misura(); leggi();
     return {
       scie: scie.length,
-      valori(v) { const m = Math.max(...Object.values(v)); for (const l of luci) l.meta = l.c ? v[l.codice] / m : 0; chiedi(); },
+      valori(v) { const m = Math.max(...Object.values(v)) || 1; for (const l of luci) l.meta = l.c ? v[l.codice] / m : 0; chiedi(); },
       evidenzia(codici) { scelte = codici; chiedi(); },
       indica(codice) { if (indicata !== codice) { indicata = codice; chiedi(); } },
       pausa(si) { inPausa = si; prima = performance.now(); chiedi(); },

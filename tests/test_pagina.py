@@ -68,6 +68,19 @@ def attese(con):
     for r in comuni:
         if r["nome_istat"]:
             mezzi[r["provincia"]].append(posti_km[r["nome_istat"]])
+    mq = {re.sub(r" \(\w\)$", "", r["comune"]): float(r["mq_abitante"]) for r in originale("verde")}
+    bes = {(r["codice"], r["territorio"]): r["valore"] for r in originale("benessere")}
+    nomi = dict(tutto("province"))
+    capoluoghi = {r["provincia"] for r in comuni if r["nome_istat"]}
+    parchi = defaultdict(list)
+    for r in comuni:
+        if r["nome_istat"]:
+            parchi[r["provincia"]].append(mq[r["nome_istat"]])
+    def indicatore(codice, provincia):
+        try:
+            return float(bes[codice, nomi[provincia]].replace(",", "."))
+        except ValueError:      # "...." = dato mancante
+            return None
     s = defaultdict(lambda: defaultdict(float))
     for anno, ateneo, sede, casa, _, n in tutto("provenienza"):
         p = s[sede]
@@ -90,7 +103,11 @@ def attese(con):
                 "tassa_non_statali": p["non statale euro"] / p["non statale n"] if p["non statale n"] else None,
                 "borse_ogni_100": p["borse"] / p["borse n"], "esonerati_ogni_100": p["liberi"] / p["liberi n"],
                 "affitto_mq": canone[k] / metri[k] / 12, "affitto": 20 * canone[k] / metri[k] / 12, "case_affittate": case[k],
-                "trasporti": sum(mezzi[k]) / len(mezzi[k]) if mezzi[k] else None}
+                "trasporti": sum(mezzi[k]) / len(mezzi[k]) if mezzi[k] else None,
+                "verde": sum(parchi[k]) / len(parchi[k]) if parchi[k] else None,
+                "aria": indicatore("10AMB002P", k) if k in capoluoghi else None,
+                "sicurezza": indicatore("07SIC020P", k), "medici": indicatore("12SER002P", k),
+                "lavoro": indicatore("03LAV003P-N22", k)}
             for k, p in s.items() if p["da_fuori"] >= 5000}
 
 
@@ -101,7 +118,8 @@ def test_le_province_sono_quelle(citta, attese):
 @pytest.mark.parametrize("colonna, tolleranza", [
     ("studenti", 0), ("da_fuori", 0), ("posti", 0), ("quota_da_fuori", .0501), ("posti_ogni_100", .0501),
     ("borse_ogni_100", .0501), ("tassa_statali", .501), ("tassa_non_statali", .501),
-    ("esonerati_ogni_100", .0501), ("affitto", .501), ("affitto_mq", .00501), ("case_affittate", 0), ("trasporti", .501)])
+    ("esonerati_ogni_100", .0501), ("affitto", .501), ("affitto_mq", .00501), ("case_affittate", 0), ("trasporti", .501),
+    ("verde", .0501), ("aria", 0), ("sicurezza", 0), ("medici", 0), ("lavoro", 0)])
 def test_numeri(citta, attese, colonna, tolleranza):
     for c in citta:
         atteso = attese[c["codice"]][colonna]
@@ -111,8 +129,13 @@ def test_numeri(citta, attese, colonna, tolleranza):
             assert c[colonna] == pytest.approx(atteso, abs=tolleranza), c["nome"]
 
 
-def test_manca_solo_il_trasporto_di_urbino(citta):
-    assert [c["nome"] for c in citta if c["trasporti"] is None] == ["Pesaro e Urbino"]
+def test_dati_mancanti_dichiarati(citta):
+    """Le stesse assenze scritte nelle note della pagina."""
+    def senza(chiave):
+        return [c["nome"] for c in citta if c[chiave] is None]
+    assert senza("trasporti") == senza("verde") == ["Pesaro e Urbino"]
+    assert senza("aria") == ["Catanzaro", "Cosenza", "Pesaro e Urbino", "Siena"]
+    assert senza("sicurezza") == senza("medici") == senza("lavoro") == []
     for c in citta:
         assert all(c[k] is not None for k in ("tassa_statali", "posti_ogni_100", "borse_ogni_100", "quota_da_fuori",
                                              "affitto", "esonerati_ogni_100")), c["nome"]
@@ -134,8 +157,8 @@ def test_la_pagina_contiene_i_dati_e_non_carica_nulla(dati):
     pagina = crea_pagina.crea(dati)
     for nome, chiave in (("CITTA", "DATI"), ("VIAGGI", "VIAGGI"), ("LUOGHI", "LUOGHI")):
         assert json.loads(re.search(rf"^const {nome} = (.*);$", pagina, re.M).group(1)) == dati[chiave]
-    # l'unico <link> ammesso è l'icona, scritta dentro la pagina
-    assert not re.search(r"""(src=|<link(?! rel="icon" href="data:)|@import|url\(|fetch\()""", pagina)
+    # icona e caratteri sono scritti dentro la pagina: ammessi solo come data:
+    assert not re.search(r"""(src=|<link(?! rel="icon" href="data:)|@import|url\((?!data:)|fetch\()""", pagina)
 
 
 def test_la_pagina_pubblicata_e_aggiornata(dati):

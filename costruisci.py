@@ -52,19 +52,42 @@ def dal_catalogo_omi(scheda_id: str) -> tuple[bytes, dict]:
     return base64.b64decode(risposta["body"]), {"nome_ufficiale": risposta["nomeFile"], "indirizzo": CATALOGO_OMI}
 
 
-def da_istat(indirizzo: str) -> tuple[bytes, dict]:
-    """Dall'archivio Istat serve una tavola sola: diventa un CSV con comune e ultimo anno."""
+def archivio_istat(indirizzo: str) -> zipfile.ZipFile:
     with urlopen(Request(indirizzo, headers={"User-Agent": "Mozilla/5.0"}), timeout=60) as r:
-        archivio = zipfile.ZipFile(io.BytesIO(r.read()))
-    foglio = load_workbook(io.BytesIO(archivio.read("MOBILITA_URBANA_2024.xlsx")), read_only=True, data_only=True)["9.1"]
+        return zipfile.ZipFile(io.BytesIO(r.read()))
+
+
+def da_istat_citta(risorsa: str) -> tuple[bytes, dict]:
+    """risorsa è archivio|file|tavola|colonna. Della tavola restano comune e valore del 2024."""
+    indirizzo, file, tavola, colonna = risorsa.split("|")
+    cartella = load_workbook(io.BytesIO(archivio_istat(indirizzo).read(file)), read_only=True, data_only=True)
+    # il nome del foglio è "9.1" oppure "Tav 14.1 - verde urbano"
+    foglio = next(f for f in cartella if tavola in f.title.split())
     tabella = [r for r in foglio.iter_rows(values_only=True) if r[0]]
-    colonna = next(r.index(2024) for r in tabella if 2024 in r)
-    linee = [f"{str(r[0]).strip()};{r[colonna]}" for r in tabella if isinstance(r[colonna], (int, float)) and r[colonna] != 2024]
-    return "\n".join(["comune;posti_km_abitante", *linee]).encode(), {
-        "nome_ufficiale": "MOBILITA_URBANA_2024.xlsx, tavola 9.1", "indirizzo": indirizzo}
+    posto = next([str(c) for c in r].index("2024") for r in tabella if "2024" in map(str, r))
+    linee = [f"{str(r[0]).strip()};{r[posto]}" for r in tabella if isinstance(r[posto], (int, float)) and r[posto] != 2024]
+    return "\n".join([f"comune;{colonna}", *linee]).encode(), {
+        "nome_ufficiale": f"{file}, tavola {tavola}", "indirizzo": indirizzo}
 
 
-SCARICA_DA = {"mur": dal_ministero, "omi": dal_catalogo_omi, "istat": da_istat}
+# Indicatori del Bes dei territori usati nella pagina, con l'anno più recente che copre le 41 province.
+INDICATORI_BES = {"10AMB002P": 2024, "07SIC020P": 2024, "12SER002P": 2024, "03LAV003P-N22": 2025}
+
+
+def da_istat_bes(indirizzo: str) -> tuple[bytes, dict]:
+    archivio = archivio_istat(indirizzo)
+    file = next(n for n in archivio.namelist() if "Indicatori_per_provincia" in n)
+    testa, *dati = load_workbook(io.BytesIO(archivio.read(file)), read_only=True).worksheets[0].iter_rows(values_only=True)
+    linee = []
+    for r in (dict(zip(testa, r)) for r in dati):
+        anno = INDICATORI_BES.get(r["CODICE"])
+        if anno and r["SESSO"] == "Totale":
+            linee.append(f"{r['CODICE']};{r['INDICATORE']};{anno};{r['TERRITORIO']};{r[f'V{anno}'] or ''}")
+    return "\n".join(["codice;indicatore;anno;territorio;valore", *linee]).encode(), {
+        "nome_ufficiale": file.split("/")[-1], "indirizzo": indirizzo}
+
+
+SCARICA_DA = {"mur": dal_ministero, "omi": dal_catalogo_omi, "istat_citta": da_istat_citta, "istat_bes": da_istat_bes}
 
 
 def scarica(fonte: dict, aggiorna: bool) -> None:

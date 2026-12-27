@@ -1,6 +1,6 @@
 -- I numeri della pagina: una riga per provincia con almeno 5000 studenti da fuori nel 2025/2026.
 -- È la domanda 10 con altre colonne: tasse divise fra statali e non statali, esoneri, borse, quota da fuori,
--- affitti e trasporti. I comuni di ogni provincia sono scelti a mano in comuni.csv.
+-- affitti, trasporti e vita in città. I comuni di ogni provincia sono scelti a mano in comuni.csv.
 with fuori as (
     select provincia_sede,
            sum(studenti) as studenti,
@@ -57,6 +57,22 @@ mezzi as (
     join trasporti on trasporti.comune = comuni.nome_istat
     group by provincia
 ),
+parchi as (
+    select provincia, avg(mq_abitante) as verde
+    from comuni
+    join verde on verde.comune = comuni.nome_istat
+    group by provincia
+),
+-- L'aria è quella dei capoluoghi: per Pesaro e Urbino misura Pesaro, quindi non si usa.
+vita as (
+    select provincia,
+           max(valore) filter (indicatore = 'aria' and provincia in (select provincia from comuni where nome_istat is not null)) as aria,
+           max(valore) filter (indicatore = 'sicurezza') as sicurezza,
+           max(valore) filter (indicatore = 'medici') as medici,
+           max(valore) filter (indicatore = 'lavoro') as lavoro
+    from benessere
+    group by provincia
+),
 -- Le borse si conoscono per ateneo, non per sede: ogni ateneo porta in tutte le sue province
 -- la stessa quota (domanda 8), pesata sugli studenti che ha lì. È una stima.
 totali as (
@@ -93,7 +109,9 @@ select fuori.provincia_sede as codice,
        case_affittate,
        comuni_affitto,
        round(trasporti) as trasporti,
-       comuni_trasporti
+       comuni_trasporti,
+       round(verde, 1) as verde,
+       aria, sicurezza, medici, lavoro
 from fuori
 join province on province.codice = fuori.provincia_sede
 left join letti on letti.provincia = fuori.provincia_sede
@@ -103,5 +121,7 @@ left join liberi on liberi.provincia_sede = fuori.provincia_sede
 left join canoni on canoni.provincia = fuori.provincia_sede
 left join zone on zone.provincia = fuori.provincia_sede
 left join mezzi on mezzi.provincia = fuori.provincia_sede
+left join parchi on parchi.provincia = fuori.provincia_sede
+left join vita on vita.provincia = fuori.provincia_sede
 where da_fuori >= 5000
 order by nome;

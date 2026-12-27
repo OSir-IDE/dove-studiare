@@ -110,3 +110,21 @@ create table trasporti as
 select regexp_replace(comune, ' \([a-z*]\)$', '') as comune, posti_km_abitante::integer as posti_km_abitante
 from originali.trasporti
 where comune not like '%(*)' and comune not like 'Capoluoghi%';
+
+-- Metri quadrati di verde urbano fruibile per abitante del capoluogo, 2024.
+create table verde as
+select regexp_replace(comune, ' \([a-z*]\)$', '') as comune, mq_abitante::double as mq_abitante
+from originali.verde
+where comune not like '%(*)' and comune not like 'Capoluoghi%';
+
+-- Quattro indicatori del Bes dei territori, solo per le province. "...." vuol dire che il dato manca.
+create table benessere as
+select province.codice as provincia,
+       case b.codice when '10AMB002P' then 'aria'
+                     when '07SIC020P' then 'sicurezza'
+                     when '12SER002P' then 'medici'
+                     when '03LAV003P-N22' then 'lavoro' end as indicatore,
+       anno,
+       try_cast(replace(valore, ',', '.') as decimal(6, 1)) as valore
+from originali.benessere b
+join province on province.nome = b.territorio;

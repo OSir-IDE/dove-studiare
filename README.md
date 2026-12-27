@@ -6,7 +6,7 @@ Quanto è accessibile studiare fuori casa in Italia, città per città: affitti,
 
 [![La prima schermata del sito: l'Italia all'alba con le scie degli studenti che cambiano provincia](docs/anteprima.jpg)](https://osir-ide.github.io/dove-studiare/)
 
-Si ordinano 41 province per sette numeri e se ne mettono a confronto fino a tre. Sotto ogni numero c'è scritto che cosa misura e che cosa no.
+Si ordinano 41 province per un numero alla volta, oppure con una classifica su misura: ognuno dice quanto contano per lui dieci temi, dall'affitto all'aria. Se ne mettono a confronto fino a tre. Sotto ogni numero c'è scritto che cosa misura e che cosa no.
 
 ## Come è nato
 
@@ -47,6 +47,8 @@ Crea `docs/index.html`, che GitHub Pages pubblica: un file solo, che si apre con
 | `esoneri` | ateneo | `anno`, `ateneo`, `esonerati`, `iscritti` (corsi di laurea) | 2024/2025 |
 | `affitti` | comune, tipo di contratto | `anno`, `codice_comune`, `comune`, `segmento`, `case_affittate`, `superficie_mq`, `canone_annuo` (euro) | 2025 |
 | `trasporti` | comune capoluogo | `comune`, `posti_km_abitante` | 2024 |
+| `verde` | comune capoluogo | `comune`, `mq_abitante` (verde fruibile) | 2024 |
+| `benessere` | provincia, indicatore | `provincia`, `indicatore` (`aria`, `sicurezza`, `medici`, `lavoro`), `anno`, `valore` | 2024, `lavoro` 2025 |
 | `comuni` | comune usato nella pagina | `provincia`, `codice_comune`, `comune`, `nome_istat` | |
 
 `ateneo` corrisponde a `atenei.codice`; `provincia`, `provincia_sede` e `provincia_residenza` corrispondono a `province.codice`. `comuni` è scritta a mano in `comuni.csv`: collega ogni provincia della pagina al capoluogo e, dove l'ateneo è altrove, ai comuni in cui si studia (Rende, Urbino, Fisciano, Baronissi, Cesena). Le tabelle scaricate, non modificate, sono nello schema `originali`.
@@ -73,16 +75,19 @@ In `domande/` ci sono 10 domande in ordine di difficoltà, una per file. Si scri
 - **`affitti` non è il prezzo di una stanza.** Sono case affittate per intero, con contratti registrati nel 2025. La pagina mostra il canone medio di 20 m²: la parte di chi divide in quattro una casa da 80 m², spese escluse.
 - **`trasporti`** misura quanto servizio c'è, non la puntualità, ed esclude i treni. Riguarda solo i capoluoghi: per Cosenza e Salerno non comprende Rende e Fisciano, per Urbino manca.
 - **`esoneri`** conta chi non paga nulla; chi ha solo uno sconto non c'è. Comprende chi ha la borsa (circa 4 su 10 negli atenei statali): `esoneri` e `borse` non vanno sommati.
+- **Il punteggio su misura** è la media delle posizioni nei temi scelti (100 la prima, 0 l'ultima; «Molto» pesa il doppio). Con altri pesi metà delle province può spostarsi di oltre venti posti: per questo non c'è una classifica ufficiale della qualità della vita, e i pesi li sceglie chi legge.
+- **`benessere`** vale per tutta la provincia. `sicurezza` è una percezione, non i reati; `lavoro` comprende gli studenti che lavorano. `aria` è la centralina peggiore del capoluogo: manca per Catanzaro, Cosenza e Siena e non si usa per Urbino.
 - **`tasse`** è una media: non dice quanto paga una persona con un certo reddito.
 
 ## Fonti
 
 - Ministero dell'Università e della Ricerca, [portale dei dati dell'istruzione superiore](https://dati-ustat.mur.gov.it), licenza Italian Open Data License v2.0.
 - Agenzia delle entrate – OMI, [Catalogo dati OMI](https://catalogodatiomi.agenziaentrate.gov.it/catalogo-omi-be-rest/), scheda 013, licenza CC BY 4.0.
-- Istat, [Ambiente urbano, anno 2024](https://www.istat.it/comunicato-stampa/ambiente-urbano-anno-2024/), tavola 9.1 sulla mobilità, licenza CC BY 4.0.
+- Istat, [Ambiente urbano, anno 2024](https://www.istat.it/comunicato-stampa/ambiente-urbano-anno-2024/), tavola 9.1 sulla mobilità e 14.1 sul verde, licenza CC BY 4.0.
+- Istat, [Bes dei territori 2026](https://www.istat.it/notizia/bes-dei-territori-edizione-2026/), quattro indicatori, licenza CC BY 4.0.
 
 Codici e nomi sono stati uniformati; le regole sono commentate in `sql/tabelle.sql`. Gli enti che pubblicano i dati non hanno partecipato al progetto.
 
 ## Licenza
 
-Il codice è distribuito con [licenza MIT](LICENSE). I dati restano sotto le licenze indicate nelle fonti.
+Il codice è distribuito con [licenza MIT](LICENSE). Il carattere Titillium Web, disegnato dagli studenti dell'Accademia di Belle Arti di Urbino, ha la [licenza OFL](pagina/caratteri/OFL.txt). I dati restano sotto le licenze indicate nelle fonti.

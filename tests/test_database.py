@@ -112,7 +112,7 @@ def test_ogni_codice_esiste(sql, tabella, colonna, elenco):
 @pytest.mark.parametrize("tabella, chiave", [
     ("atenei", "codice"), ("province", "codice"), ("province", "nome"), ("iscritti", "anno, ateneo, sesso"),
     ("tasse", "anno, ateneo"), ("borse", "anno, ateneo"), ("esoneri", "anno, ateneo"),
-    ("affitti", "codice_comune, segmento"), ("trasporti", "comune"), ("comuni", "codice_comune"), ("posti_letto", "gestore, provincia, comune"),
+    ("affitti", "codice_comune, segmento"), ("trasporti", "comune"), ("verde", "comune"), ("benessere", "provincia, indicatore"), ("comuni", "codice_comune"), ("posti_letto", "gestore, provincia, comune"),
     ("provenienza", "anno, ateneo, provincia_sede, provincia_residenza, gruppo")])
 def test_niente_doppioni(sql, tabella, chiave):
     assert sql(f"select {chiave} from {tabella} group by all having count(*) > 1") == []

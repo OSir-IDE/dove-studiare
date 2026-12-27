@@ -11,4 +11,6 @@ mur;posti_collegi;eaa8d54b-f626-46cb-8e1e-8d0aebc37096;Collegi universitari 2025
 mur;esoneri;1117797f-879b-4770-851d-b8d0aaf9e4ed;Studenti con esonero totale dalle tasse 2025, per tipo di esonero
 mur;iscritti_tasse;1b43bd86-e8d0-4937-a31f-7849e9dba61d;Iscritti per ateneo nella rilevazione sulle tasse 2025
 omi;affitti;D229;Agenzia delle entrate - OMI: locazioni di abitazioni per comune (scheda 013), anno 2025
-istat;trasporti;https://www.istat.it/wp-content/uploads/2026/09/TAVOLE_AMBURB_2024.zip;Istat, Ambiente urbano 2024: posti-km del trasporto pubblico per abitante (tavola 9.1)
+istat_citta;trasporti;https://www.istat.it/wp-content/uploads/2026/09/TAVOLE_AMBURB_2024.zip|MOBILITA_URBANA_2024.xlsx|9.1|posti_km_abitante;Istat, Ambiente urbano 2024: posti-km del trasporto pubblico per abitante (tavola 9.1)
+istat_citta;verde;https://www.istat.it/wp-content/uploads/2026/09/TAVOLE_AMBURB_2024.zip|VERDE_URBANO_2024.xlsx|14.1|mq_abitante;Istat, Ambiente urbano 2024: verde urbano fruibile per abitante (tavola 14.1)
+istat_bes;benessere;https://www.istat.it/wp-content/uploads/2026/12/Bes_dei_territori_edizione_2026.zip;Istat, Bes dei territori 2026: PM2.5, sicurezza percepita, medici specialisti, occupazione giovanile per provincia

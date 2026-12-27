@@ -17,36 +17,39 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1338'/%3E%3Cpath d='M6 24Q12 6 25 9' fill='none' stroke='%23ff9a76' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='25' cy='9' r='4' fill='%23ffe14d'/%3E%3C/svg%3E">
 <style>
+/*CARATTERI*/
 :root {
   color-scheme: dark;
   --fondo: #0d1338; --testo: #f2f3ff; --tenue: #b3b9e2; --linea: #2c3570;
   --luce: #ff9a76; --vuoto: #2b346e; --evid: #ffe14d; --su-evid: #0d1338; --fascia: #19204f;
   --scorri: cubic-bezier(0.32, 0.72, 0, 1); --esci: cubic-bezier(0.23, 1, 0.32, 1);
-  --titoli: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif;
+  --testi: "Titillium Web", "Segoe UI", system-ui, sans-serif;
+  /* Quattro misure per tutto, dalle note ai titoli */
+  --piccolo: .9375rem; --medio: 1.0625rem; --grande: 1.375rem; --titolo: clamp(1.9rem, 4vw, 2.5rem);
 }
 * { box-sizing: border-box; }
 /* Il posto della barra di scorrimento resta riservato: aprendo il confronto la pagina non salta. */
 html { scrollbar-gutter: stable; scroll-padding-bottom: 8rem; }
 html:has(dialog[open]) { overflow: hidden; }
-body { margin: 0; background: #070b2a; color: var(--testo); font: 1rem/1.5 system-ui, "Segoe UI", sans-serif; }
+body { margin: 0; background: #070b2a; color: var(--testo); font: var(--medio)/1.55 var(--testi); text-wrap: pretty; }
 /* La scena sta ferma dietro la pagina; i contenuti ci scorrono sopra */
 #scena { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
 .apertura, main, footer { position: relative; pointer-events: none; }
 .apertura > *, main > *, footer > * { pointer-events: auto; }
 .largo { padding-inline: 1.5rem; }
 .pannello { background: var(--fondo); border: 1px solid var(--linea); border-radius: 14px; box-shadow: 0 24px 80px rgb(3 5 25 / .55); }
-h1, h2, h3, .cifra { font-family: var(--titoli); line-height: 1.1; text-wrap: balance; margin: 0; }
+h1, h2, h3, .cifra { font-weight: 700; line-height: 1.1; text-wrap: balance; margin: 0; }
 p { margin: 0; max-width: 68ch; }
 :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .salta { position: absolute; left: 1rem; top: .5rem; z-index: 5; padding: .6rem 1rem; background: var(--luce); color: var(--fondo); }
 .salta:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
 
 .apertura { min-height: 100svh; padding: clamp(3.5rem, 13vh, 8rem) clamp(1.25rem, 5vw, 5rem) 3rem; pointer-events: none; }
-.apertura > div { max-width: 40rem; pointer-events: none; }
+.apertura > div { max-width: 48rem; pointer-events: none; }
 .apertura a, .apertura button { pointer-events: auto; }
 h1 { font-size: clamp(3.2rem, 8.6vw, 7.5rem); line-height: .95; letter-spacing: -.02em; }
 .apertura p { margin-top: 1.5rem; font-size: clamp(1.1rem, 1.5vw, 1.3rem); max-width: 32ch; text-shadow: 0 1px 12px rgb(5 8 34 / .9); }
-.vai { display: inline-block; margin-top: 2rem; padding: .85rem 1.5rem; background: var(--evid); color: var(--su-evid); font-weight: 650; text-decoration: none; border-radius: 8px; transition: transform 140ms var(--esci); }
+.vai { display: inline-block; margin-top: 2rem; padding: .85rem 1.5rem; background: var(--evid); color: var(--su-evid); font-weight: 600; text-decoration: none; border-radius: 8px; transition: transform 140ms var(--esci); }
 .vai:active { transform: scale(.97); }
 .chiave { position: absolute; left: clamp(1.25rem, 5vw, 5rem); bottom: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; font-size: .95rem; }
 .apertura .chiave p { margin: 0; font-size: inherit; max-width: 46ch; }
@@ -59,12 +62,12 @@ h1 { font-size: clamp(3.2rem, 8.6vw, 7.5rem); line-height: .95; letter-spacing: 
 
 /* Scelta del numero */
 .confronto h2 { scroll-margin-top: 3rem; }
-.confronto { padding-block: clamp(1.25rem, 3vw, 2rem); }
-.comandi h2 { font-size: 1.6rem; }
+.confronto { padding-block: clamp(1.25rem, 3vw, 2.25rem); }
+.confronto h2, .note h2 { font-size: var(--titolo); letter-spacing: -.01em; }
 fieldset { border: 0; padding: 0; margin: 1rem 0 0; min-width: 0; }
 legend { padding: 0; margin-bottom: .5rem; color: var(--tenue); }
 /* Otto caselle uguali, sette numeri e il pulsante per invertire: il fondo colorato scivola dall'una all'altra */
-.voci { --colonne: 4; border: 1px solid var(--linea); position: relative; display: grid; grid-template-columns: repeat(var(--colonne), 1fr); grid-auto-rows: 1fr; max-width: 44rem; background: var(--fascia); border-radius: 8px; }
+.voci { --colonne: 4; border: 1px solid var(--linea); position: relative; display: grid; grid-template-columns: repeat(var(--colonne), 1fr); grid-auto-rows: 1fr; background: var(--fascia); border-radius: 8px; }
 .cursore { position: absolute; top: 0; left: 0; width: calc(100% / var(--colonne)); height: calc(100% * var(--colonne) / 8); border-radius: 8px; background: var(--luce);
   transform: translate(calc(100% * var(--lato4)), calc(100% * var(--piano4))); transition: transform 350ms var(--scorri); }
 .voce { position: relative; display: grid; }
@@ -73,7 +76,26 @@ legend { padding: 0; margin-bottom: .5rem; color: var(--tenue); }
 .voce span { display: grid; place-content: center; padding: .75rem .4rem; text-align: center; border-radius: 8px; transition: color 200ms ease; }
 .voce input:checked + span { color: var(--fondo); }
 .voce input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
+/* Scelta fra poche voci in fila: il modo in alto e il peso di ogni tema. --qui è la voce scelta. */
+.leva { position: relative; display: grid; grid-template-columns: repeat(var(--n), 1fr); background: var(--fascia); border: 1px solid var(--linea); border-radius: 8px; }
+.leva::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(100% / var(--n)); border-radius: 7px; background: var(--luce); transform: translateX(calc(100% * var(--qui))); transition: transform 250ms var(--scorri), background-color 200ms ease; }
+.leva .voce span { padding: .5rem .3rem; min-height: 2.75rem; }
+.modo { max-width: 26rem; margin-top: 1rem; }
+/* Più un tema conta, più il fondo è acceso */
+.peso { font-size: .95rem; }
+.peso[style*="--qui:0"]::before { background: #454f8f; }
+.peso[style*="--qui:1"]::before { background: #c9806f; }
+.peso[style*="--qui:0"] input:checked + span { color: var(--testo); }
+.temi { display: grid; gap: 1.5rem 2.5rem; margin-top: 1.5rem; }
+.temi h3 { font-size: var(--grande); margin-bottom: .75rem; }
+.tema { display: grid; grid-template-columns: 1fr 10.5rem; align-items: center; gap: .75rem; margin: 0 0 .5rem; }
+.pari { justify-self: start; font-size: var(--piccolo); }
+/* Sul telefono la classifica è sotto i comandi: le prime tre restano in vista mentre si sceglie */
+.podio { position: sticky; bottom: 0; z-index: 1; margin: 1.25rem 0 0; padding: .75rem 0; max-width: none; font-weight: 600; background: var(--fondo); border-top: 1px solid var(--linea); }
+.confronto:has(+ .vassoio:not([inert])) .podio { position: static; }
 .spiega { margin-block: 1rem; min-height: 3em; color: var(--tenue); }
+.invito { margin-top: 1rem; max-width: 54ch; color: var(--tenue); }
+#misura:not([hidden]) ~ .spiega { margin-block: 0 1.25rem; min-height: 0; font-size: var(--piccolo); max-width: 75ch; }
 button { font: inherit; color: inherit; background: none; border: 1px solid var(--linea); border-radius: 6px; padding: .55rem 1rem; min-height: 2.75rem; cursor: pointer; transition: transform 140ms var(--esci), border-color 140ms ease; }
 button:active { transform: scale(.97); }
 
@@ -89,7 +111,7 @@ th, td { padding: 0; text-align: right; font-weight: 400; }
 th:first-child { text-align: left; }
 thead { position: sticky; top: 0; z-index: 2; background: var(--fondo); }
 thead tr { padding-block: .6rem; align-items: end; font-size: .875rem; line-height: 1.25; color: var(--tenue); }
-.attiva { font-weight: 650; color: var(--testo); }
+.attiva { font-weight: 600; color: var(--testo); }
 tbody .altra { color: var(--tenue); }
 .barra { height: 12px; overflow: hidden; border-radius: 0 4px 4px 0; }
 .barra i { display: block; height: 100%; background: var(--luce); border-radius: 0 4px 4px 0; transform: translateX(-100%); transition: transform 500ms var(--scorri); }
@@ -104,13 +126,27 @@ tbody .altra { color: var(--tenue); }
 .nome input:checked + span { color: var(--su-evid); }
 .nome input:checked + span::before { transform: none; }
 
+/* Classifica su misura: una colonna per ogni tema che conta. La lineetta dice la posizione, piena se è la prima. */
+.per-temi .barra, .per-temi .per-barra { display: none; }
+.per-temi tr { grid-template-columns: 8.6rem 2.9rem repeat(var(--quanti), minmax(0, 1fr)); column-gap: .5rem; }
+.per-temi thead tr { font-size: .875rem; }
+.per-temi th small { display: block; font-size: .8125rem; font-weight: 400; color: var(--tenue); }
+.per-temi thead .tema-scelto { color: var(--testo); }
+.per-temi .voto { font-size: 1.2rem; font-weight: 700; }
+.per-temi thead .voto { font-size: inherit; }
+.per-temi td.tema-scelto { position: relative; align-self: stretch; display: flex; align-items: center; justify-content: flex-end; font-size: var(--piccolo); }
+.per-temi td.tema-scelto::after { content: ""; position: absolute; inset: auto 0 .3rem; height: 3px; border-radius: 2px;
+  background: linear-gradient(var(--luce) 0 0) no-repeat 0 0 / calc(var(--p) * 1%) 100%, var(--vuoto); }
+.per-temi .molto { font-weight: 700; }
+.per-temi td:not(.molto).tema-scelto { color: #d3d7f3; }
+
 /* Vassoio con le città evidenziate */
 .vassoio { position: fixed; inset: auto 0 0; z-index: 3; background: var(--evid); color: var(--su-evid); transition: transform 350ms var(--scorri), visibility 350ms; }
 .vassoio[inert] { transform: translateY(100%); visibility: hidden; }
 .vassoio .largo { max-width: 68rem; margin-inline: auto; display: flex; align-items: center; gap: .75rem 1rem; padding-block: .75rem; }
 .vassoio p { flex: 1; max-width: none; line-height: 1.3; }
 .vassoio button, .testa button { border-color: currentColor; }
-.vassoio .principale { background: var(--su-evid); color: #fff; font-weight: 650; }
+.vassoio .principale { background: var(--su-evid); color: #fff; font-weight: 600; }
 .vassoio button:disabled { opacity: .55; cursor: not-allowed; }
 .vassoio :focus-visible, .testa :focus-visible { outline-color: var(--su-evid); }
 
@@ -129,7 +165,7 @@ dialog[open]::backdrop { opacity: 1; }
 .testa > div:first-child { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .5rem; }
 .testa h2 { font: inherit; }
 .colonne { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 1.25rem; }
-.citta { font: clamp(1.15rem, 4.5vw, 1.8rem)/1.1 var(--titoli); overflow-wrap: anywhere; }
+.citta { font: 700 clamp(1.15rem, 4.5vw, 1.8rem)/1.1 var(--testi); overflow-wrap: anywhere; }
 .corpo { padding: 0 1.25rem 1.5rem; }
 .riga { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: .25rem 1.25rem; padding-block: 1.1rem; }
 .riga + .riga { border-top: 1px solid var(--linea); }
@@ -143,19 +179,28 @@ dialog[open]::backdrop { opacity: 1; }
 
 .note { margin-block: 2rem 8rem; padding-block: 2rem; }
 main { padding-top: 12vh; }
-.confronto, .note { width: min(47rem, 100% - 1.5rem); margin-inline: auto; }
-.note h2 { font-size: 1.6rem; }
-.note dl { margin: 1.25rem 0; display: grid; gap: 1rem 3rem; }
-.note dt { font-weight: 650; }
-.note dd { margin: .15rem 0 0; color: var(--tenue); max-width: 60ch; }
+.confronto, .note { width: min(var(--pannello, 47rem), 100% - 1.5rem); margin-inline: auto; }
+.gruppi { margin-block: 2rem; }
+.note section { border-top: 1px solid var(--linea); padding-block: 1.5rem; }
+.note h3 { font-size: var(--grande); margin-bottom: 1rem; }
+.note dl { margin: 0; column-gap: 2.5rem; }
+.note dl > div { break-inside: avoid; padding-bottom: 1.1rem; }
+.note dt { font-weight: 600; }
+.note dd { margin: .1rem 0 0; color: var(--tenue); max-width: 62ch; }
+.note > p { font-size: var(--piccolo); color: var(--tenue); max-width: 75ch; margin-top: .75rem; }
 .note a { color: var(--luce); }
 .nascosto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [hidden], .fuori { display: none !important; }
 
 @media (min-width: 48rem) {
-  .note dl { grid-template-columns: 1fr 1fr; }
+  /* I temi del costo sono meno: il pulsante occupa lo spazio che resta sotto */
+  .temi { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; }
+  .temi > :nth-child(2) { grid-column: 2; grid-row: 1 / 3; }
+  .pari { align-self: end; margin-bottom: .5rem; }
+  .note dl { columns: 2; }
 }
 /* Sul computer la classifica sta a sinistra e la mappa resta visibile accanto */
+@media (min-width: 85rem) { :root { --pannello: 50rem; } }
 @media (min-width: 68.75rem) { .confronto, .note { margin-inline: 2.5rem auto; } }
 @media (max-width: 47.99rem) {
   .confronto, .note { padding-inline: 1rem; }
@@ -165,6 +210,14 @@ main { padding-top: 12vh; }
   tr { grid-template-columns: minmax(0, 9.5rem) 1fr 4.4rem; column-gap: .75rem; }
   thead tr { grid-template-columns: 1fr auto; }
   thead .per-barra { display: none; }
+  /* Sul telefono i temi vanno sotto il nome, ognuno con la sua etichetta */
+  .per-temi thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .per-temi tbody tr { grid-template-columns: repeat(auto-fill, minmax(3.6rem, 1fr)); gap: .1rem .5rem; padding-block: .5rem .75rem; }
+  .per-temi tbody th { grid-column: 1 / -2; }
+  .per-temi .voto { grid-column: -2; font-size: var(--grande); }
+  .per-temi td.tema-scelto { display: block; text-align: left; padding-bottom: .55rem; line-height: 1.3; }
+  .per-temi td.tema-scelto::before { content: attr(data-nome); display: block; font-size: .8125rem; font-weight: 400; color: var(--tenue); }
+  .per-temi td.tema-scelto::after { bottom: .15rem; }
   .voci { --colonne: 2; }
   .cursore { transform: translate(calc(100% * var(--lato2)), calc(100% * var(--piano2))); }
   .vassoio .largo { flex-wrap: wrap; }
@@ -178,7 +231,7 @@ main { padding-top: 12vh; }
 }
 /* Chi ha chiesto meno movimento vede solo dissolvenze */
 @media (prefers-reduced-motion: reduce) {
-  .cursore, .barra i, .nome span::before, .vassoio, .vai, button { transition: none; }
+  .cursore, .leva::before, .barra i, .nome span::before, .vassoio, .vai, button { transition: none; }
   button:active, .vai:active { transform: none; }
   dialog { transform: none; opacity: 0; transition: opacity 200ms ease, display 200ms allow-discrete, overlay 200ms allow-discrete; }
   dialog[open] { opacity: 1; }
@@ -186,7 +239,7 @@ main { padding-top: 12vh; }
 }
 /* Contrasto elevato di Windows: i colori portano un dato, quindi restano */
 @media (forced-colors: active) {
-  .barra i, .cento i, .cursore, .nome span::before, .nome input { forced-color-adjust: none; }
+  .barra i, .cento i, .cursore, .leva::before, .per-temi td::after, .nome span::before, .nome input { forced-color-adjust: none; }
   .voce input:checked + span { forced-color-adjust: none; }
   .vassoio, dialog { border-top: 2px solid; }
 }
@@ -210,10 +263,19 @@ main { padding-top: 12vh; }
 <main>
   <section class="largo pannello confronto" aria-labelledby="titolo-classifica">
     <h2 id="titolo-classifica" tabindex="-1">Confronta le città</h2>
-    <fieldset><legend>Metti in ordine per</legend><div class="voci" id="scelte"><div class="cursore"></div><button type="button" id="inverti">Inverti l'ordine</button></div></fieldset>
+    <div class="leva modo" id="modo" role="radiogroup" aria-label="Tipo di classifica" style="--n:2;--qui:0">
+      <label class="voce"><input type="radio" name="modo" value="numero" checked><span>Un numero alla volta</span></label>
+      <label class="voce"><input type="radio" name="modo" value="misura"><span>Su misura per te</span></label>
+    </div>
+    <div id="misura" hidden>
+      <p class="invito">Quanto conta per te ogni tema? La classifica cambia a ogni scelta. All'inizio contano tutti allo stesso modo.</p>
+      <div class="temi" id="temi"><button type="button" class="pari" id="pari">Rimetti tutti a «Conta»</button></div>
+      <p class="podio" id="podio"></p>
+    </div>
+    <fieldset id="per-numero"><legend>Metti in ordine per</legend><div class="voci" id="scelte"><div class="cursore"></div><button type="button" id="inverti">Inverti l'ordine</button></div></fieldset>
     <p class="spiega" id="spiega"></p>
     <p class="nascosto" id="annuncio" role="status"></p>
-    <table role="table" aria-label="Le 41 province con almeno 5.000 studenti da fuori">
+    <table role="table" id="classifica" aria-label="Le 41 province con almeno 5.000 studenti da fuori">
       <thead role="rowgroup"><tr role="row" id="intestazione"></tr></thead>
       <tbody role="rowgroup" id="righe"></tbody>
     </table>
@@ -230,20 +292,44 @@ main { padding-top: 12vh; }
 
 <footer class="largo pannello note">
   <h2>Come leggere i numeri</h2>
-  <dl>
-    <div><dt>Ogni voce è una provincia</dt><dd>Cosenza comprende l'Università della Calabria, che ha sede a Rende. Ci sono le province con almeno 5.000 studenti da fuori nel 2025/2026.</dd></div>
-    <div><dt>«Da fuori» non vuol dire fuorisede</dt><dd>Sappiamo dove uno studente ha la residenza, non dove vive. Nel conto ci sono anche i pendolari e chi viene dall'estero.</dd></div>
-    <div><dt>I posti letto non sono tutti</dt><dd>Contiamo quelli degli enti regionali per il diritto allo studio e dei collegi universitari, al 1° novembre 2025. Mancano le residenze degli atenei e quelle private.</dd></div>
-    <div><dt>La tassa è una media</dt><dd>Riguarda tutti gli iscritti ai corsi di laurea nel 2024/2025, compreso chi non paga. Quanto pagheresti tu dipende dal tuo ISEE.</dd></div>
-    <div><dt>Borsa e tasse zero sono due aiuti diversi</dt><dd>La borsa è un aiuto per vivere: si chiede con un bando regionale. L'esonero toglie solo le tasse universitarie. Chi ha la borsa di norma non paga nemmeno le tasse e sta in entrambi i numeri: negli atenei statali circa 4 esonerati su 10 hanno anche la borsa.</dd></div>
-    <div><dt>Le borse sono una stima</dt><dd>Il Ministero le conta per ateneo, non per città. Se un ateneo ha più sedi usiamo la stessa quota per tutte. Sono solo borse regionali, del 2024/2025.</dd></div>
-    <div><dt>L'affitto non è il prezzo di una stanza</dt><dd>È il canone medio al m² delle case affittate per intero con un contratto registrato nel 2025, moltiplicato per 20 m²: la parte di chi divide in quattro una casa da 80 m². Una stanza singola negli annunci costa di solito di più, e le spese sono escluse. Serve a confrontare le città, non a fare il bilancio.</dd></div>
-    <div><dt>In quali comuni</dt><dd>Affitti e trasporti sono del capoluogo, non di tutta la provincia. Per gli affitti contiamo Rende con Cosenza, Fisciano e Baronissi con Salerno, Urbino al posto di Pesaro, Forlì insieme a Cesena.</dd></div>
-    <div><dt>Chi non paga le tasse</dt><dd>Studenti degli atenei statali esonerati del tutto nel 2024/2025, soprattutto per reddito o perché hanno la borsa. Se un ateneo ha più sedi usiamo la stessa quota per tutte.</dd></div>
-    <div><dt>Autobus, tram e metro</dt><dd>Posti offerti moltiplicati per i chilometri percorsi, per abitante, nel 2024. Treni esclusi. Non dice se le corse sono puntuali o passano vicino all'ateneo. Per Urbino il dato non c'è.</dd></div>
-    <div><dt>Dati provvisori e incompleti</dt><dd>Gli iscritti 2025/2026 sono provvisori. Il Ministero esclude le università telematiche e i gruppi con meno di 5 studenti: manca circa il 3% degli iscritti.</dd></div>
-  </dl>
-  <p>Fonti: Ministero dell'Università e della Ricerca, <a href="https://dati-ustat.mur.gov.it">portale dei dati dell'istruzione superiore</a> (licenza <a href="https://www.dati.gov.it/iodl/2.0/">IODL 2.0</a>); per gli affitti «Agenzia delle entrate – OMI», <a href="https://catalogodatiomi.agenziaentrate.gov.it/catalogo-omi-be-rest/">Catalogo dati OMI</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>); per i trasporti Istat, <a href="https://www.istat.it/comunicato-stampa/ambiente-urbano-anno-2024/">Ambiente urbano 2024</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>). I numeri sono rielaborati.</p>
+  <div class="gruppi">
+    <section>
+      <h3>Costi e aiuti</h3>
+      <dl>
+        <div><dt>L'affitto non è il prezzo di una stanza</dt><dd>È il canone medio al m² delle case affittate per intero con un contratto registrato nel 2025, moltiplicato per 20 m²: la parte di chi divide in quattro una casa da 80 m². Una stanza singola negli annunci costa di solito di più, e le spese sono escluse. Serve a confrontare le città, non a fare il bilancio.</dd></div>
+        <div><dt>La tassa è una media</dt><dd>Riguarda tutti gli iscritti ai corsi di laurea nel 2024/2025, compreso chi non paga. Quanto pagheresti tu dipende dal tuo ISEE.</dd></div>
+        <div><dt>Borsa e tasse zero sono due aiuti diversi</dt><dd>La borsa è un aiuto per vivere: si chiede con un bando regionale. L'esonero toglie solo le tasse universitarie. Chi ha la borsa di norma non paga nemmeno le tasse e sta in entrambi i numeri: negli atenei statali circa 4 esonerati su 10 hanno anche la borsa.</dd></div>
+        <div><dt>Le borse sono una stima</dt><dd>Il Ministero le conta per ateneo, non per città. Se un ateneo ha più sedi usiamo la stessa quota per tutte. Sono solo borse regionali, del 2024/2025.</dd></div>
+        <div><dt>Chi non paga le tasse</dt><dd>Studenti degli atenei statali esonerati del tutto nel 2024/2025, soprattutto per reddito o perché hanno la borsa. Se un ateneo ha più sedi usiamo la stessa quota per tutte.</dd></div>
+        <div><dt>I posti letto non sono tutti</dt><dd>Contiamo quelli degli enti regionali per il diritto allo studio e dei collegi universitari, al 1° novembre 2025. Mancano le residenze degli atenei e quelle private.</dd></div>
+      </dl>
+    </section>
+    <section>
+      <h3>Vita in città</h3>
+      <dl>
+        <div><dt>Autobus, tram e metro</dt><dd>Posti offerti moltiplicati per i chilometri percorsi, per abitante, nel 2024. Treni esclusi. Non dice se le corse sono puntuali o passano vicino all'ateneo. Per Urbino il dato non c'è.</dd></div>
+        <div><dt>Verde e aria</dt><dd>Sono dati del capoluogo, del 2024. Il verde è quello aperto a tutti. Per l'aria usiamo le polveri sottili PM2,5 misurate dalla centralina peggiore. L'aria manca per Catanzaro, Cosenza e Siena; per Pesaro e Urbino mancano entrambi, perché l'Istat misura Pesaro e non Urbino.</dd></div>
+        <div><dt>Sicurezza, sanità e lavoro</dt><dd>Sono dati di tutta la provincia. La sicurezza è quella percepita: persone dai 14 anni in su che si sentono sicure a camminare da sole al buio nella loro zona, nel 2024. La sanità sono i medici specialisti, nel 2024. Il lavoro sono gli occupati fra i 15 e i 29 anni, studenti compresi, nel 2025.</dd></div>
+      </dl>
+    </section>
+    <section>
+      <h3>Il punteggio su misura</h3>
+      <dl>
+        <div><dt>Come si calcola</dt><dd>Per ogni tema mettiamo in fila le province: la migliore prende 100, l'ultima 0, le altre in mezzo secondo il posto. Il punteggio è la media dei temi che contano per te; «Molto» vale il doppio di «Conta». Se manca un dato usiamo gli altri temi. Le posizioni dicono chi viene prima, non di quanto: con altri pesi l'ordine cambia parecchio.</dd></div>
+        <div><dt>Che cosa resta fuori</dt><dd>«Chi non paga», perché la tassa media ne tiene già conto, e gli studenti da fuori, che non sono né un pregio né un difetto.</dd></div>
+      </dl>
+    </section>
+    <section>
+      <h3>Luoghi e studenti</h3>
+      <dl>
+        <div><dt>Ogni voce è una provincia</dt><dd>Cosenza comprende l'Università della Calabria, che ha sede a Rende. Ci sono le province con almeno 5.000 studenti da fuori nel 2025/2026.</dd></div>
+        <div><dt>In quali comuni</dt><dd>Affitti e trasporti sono del capoluogo, non di tutta la provincia. Per gli affitti contiamo Rende con Cosenza, Fisciano e Baronissi con Salerno, Urbino al posto di Pesaro, Forlì insieme a Cesena.</dd></div>
+        <div><dt>«Da fuori» non vuol dire fuorisede</dt><dd>Sappiamo dove uno studente ha la residenza, non dove vive. Nel conto ci sono anche i pendolari e chi viene dall'estero.</dd></div>
+        <div><dt>Dati provvisori e incompleti</dt><dd>Gli iscritti 2025/2026 sono provvisori. Il Ministero esclude le università telematiche e i gruppi con meno di 5 studenti: manca circa il 3% degli iscritti.</dd></div>
+      </dl>
+    </section>
+  </div>
+  <p>Fonti: Ministero dell'Università e della Ricerca, <a href="https://dati-ustat.mur.gov.it">portale dei dati dell'istruzione superiore</a> (licenza <a href="https://www.dati.gov.it/iodl/2.0/">IODL 2.0</a>); per gli affitti «Agenzia delle entrate – OMI», <a href="https://catalogodatiomi.agenziaentrate.gov.it/catalogo-omi-be-rest/">Catalogo dati OMI</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>); per i trasporti e la vita in città Istat, <a href="https://www.istat.it/comunicato-stampa/ambiente-urbano-anno-2024/">Ambiente urbano 2024</a>, anche per verde e aria, e <a href="https://www.istat.it/notizia/bes-dei-territori-edizione-2026/">Bes dei territori 2026</a> per aria, sicurezza, sanità e lavoro (<a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>). I numeri sono rielaborati.</p>
   <p>I calcoli e il codice sono pubblici <a href="https://github.com/OSir-IDE/dove-studiare">su GitHub</a>.</p>
 </footer>
 
@@ -267,6 +353,7 @@ const cifre = d => new Intl.NumberFormat("it-IT", { minimumFractionDigits: d, ma
 const intero = cifre(0), decimale = cifre(1);
 // verso: 1 = in cima il valore più basso, -1 = in cima il più alto
 const NUMERI = {
+  punteggio: { nome: "Il tuo punteggio", colonna: "Il tuo punteggio, su 100", scrivi: v => intero.format(v), verso: -1, cima: "con i pesi scelti da te", massimo: 100 },
   affitto: { nome: "Affitto", colonna: "Affitto al mese, 20 m²", scrivi: v => intero.format(v) + " €", verso: 1, cima: "dal meno caro",
     spiega: "Euro al mese per 20 m², la parte di chi divide in quattro una casa da 80 m². Contratti registrati nel 2025, spese escluse. Una stanza singola costa di solito di più." },
   tassa_statali: { nome: "Tassa media", colonna: "Tassa media, atenei statali", scrivi: v => intero.format(v) + " €", verso: 1, cima: "dalla meno cara",
@@ -281,7 +368,23 @@ const NUMERI = {
     spiega: "Posti offerti da autobus, tram e metro per i chilometri percorsi in un anno, per abitante del capoluogo. Più è alto, più servizio c'è." },
   quota_da_fuori: { nome: "Studenti da fuori", colonna: "Studenti da fuori provincia", scrivi: v => decimale.format(v) + "%", verso: -1, cima: "dalla quota più alta",
     spiega: "Quanti studenti su 100 risiedono in un'altra provincia o all'estero. Più è alta, più la città è fatta di chi arriva da fuori." },
+  // Questi stanno nella classifica su misura e nel faccia a faccia.
+  verde: { colonna: "Verde fruibile, m² per abitante", scrivi: v => decimale.format(v), verso: -1, cima: "da chi ne ha di più" },
+  aria: { colonna: "Polveri sottili PM2,5, µg/m³", scrivi: v => intero.format(v), verso: 1, cima: "dall'aria più pulita" },
+  sicurezza: { colonna: "Si sentono sicuri a camminare soli al buio, su 100", scrivi: v => decimale.format(v), verso: -1, cima: "dalla più sicura" },
+  medici: { colonna: "Medici specialisti ogni 10.000 abitanti", scrivi: v => decimale.format(v), verso: -1, cima: "da chi ne ha di più" },
+  lavoro: { colonna: "Giovani di 15–29 anni che lavorano, su 100", scrivi: v => decimale.format(v), verso: -1, cima: "da chi ne ha di più" },
 };
+const TEMI = {
+  "Costi e aiuti": { affitto: "Affitto", tassa_statali: "Tasse", posti_ogni_100: "Posti letto", borse_ogni_100: "Borse" },
+  "Vita in città": { trasporti: "Autobus e metro", verde: "Verde", aria: "Aria", sicurezza: "Sicurezza", medici: "Sanità", lavoro: "Lavoro" },
+};
+const NOMI = Object.assign({}, ...Object.values(TEMI)), PESI = ["No", "Conta", "Molto"];
+// Sotto il nome della colonna: in che unità è il numero.
+const UNITA = { affitto: "€/mese", tassa_statali: "€/anno", posti_ogni_100: "su 100", borse_ogni_100: "su 100", trasporti: "a testa", verde: "m²",
+  aria: "PM2,5", sicurezza: "su 100", medici: "medici", lavoro: "su 100" };
+const BREVI = { ...NOMI, posti_ogni_100: "Letti", trasporti: "Bus", sicurezza: "Sicuri" };
+const SIMBOLI = { affitto: " €", tassa_statali: " €", verde: " m²" };
 const scritto = (k, v) => v == null ? "n.d." : NUMERI[k].scrivi(v);
 const $ = id => document.getElementById(id);
 const crea = (tag, attributi = {}, ...figli) => {
@@ -290,7 +393,7 @@ const crea = (tag, attributi = {}, ...figli) => {
   e.append(...figli.filter(f => f != null));
   return e;
 };
-const stato = { numero: "affitto", inverso: false, scelte: [] };
+const stato = { numero: "affitto", inverso: false, scelte: [], pesi: Object.fromEntries(Object.keys(NOMI).map(k => [k, 1])) };
 const trova = codice => CITTA.find(c => c.codice === codice);
 
 function cento(valore) {
@@ -305,8 +408,25 @@ function ordinate(chiave, inverso = false) {
   return [...CITTA].sort((a, b) => (a[chiave] == null) - (b[chiave] == null) || verso * (a[chiave] - b[chiave]) || a.nome.localeCompare(b.nome, "it"));
 }
 
+// Posizione da 0 (ultima) a 100 (prima) di ogni provincia in ogni tema; a parità di valore, a metà strada.
+const POSIZIONI = Object.fromEntries(Object.keys(NOMI).map(k => {
+  const valori = CITTA.map(c => c[k]).filter(v => v != null), verso = NUMERI[k].verso;
+  return [k, new Map(CITTA.filter(c => c[k] != null).map(c => [c.codice,
+    100 * (valori.filter(v => verso * (v - c[k]) > 0).length + (valori.filter(v => v === c[k]).length - 1) / 2) / (valori.length - 1)]))];
+}));
+function calcolaPunteggi() {
+  const contano = Object.keys(NOMI).filter(k => stato.pesi[k] > 0);
+  for (const c of CITTA) {
+    const noti = contano.filter(k => POSIZIONI[k].has(c.codice));
+    const somma = noti.reduce((s, k) => s + stato.pesi[k], 0);
+    c.punteggio = somma ? noti.reduce((s, k) => s + stato.pesi[k] * POSIZIONI[k].get(c.codice), 0) / somma : null;
+    c.mancano = contano.filter(k => !noti.includes(k));
+  }
+}
+calcolaPunteggi();
+
 // Le righe si creano una volta sola e poi si spostano: così il movimento è continuo e nulla si ridisegna.
-const chiavi = Object.keys(NUMERI);
+const chiavi = Object.keys(NUMERI), daScegliere = chiavi.filter(k => k !== "punteggio" && NUMERI[k].nome);
 const teste = Object.fromEntries(chiavi.map(k => [k, crea("th", { role: "columnheader", scope: "col", textContent: NUMERI[k].colonna })]));
 const righe = new Map(CITTA.map(c => {
   const casella = crea("input", { type: "checkbox", value: c.codice });
@@ -315,6 +435,10 @@ const righe = new Map(CITTA.map(c => {
   const tr = crea("tr", { role: "row" },
     crea("th", { role: "rowheader", scope: "row" }, crea("label", { className: "nome" }, casella, crea("span", { textContent: c.nome }))),
     crea("td", { className: "barra", "aria-hidden": "true" }, barra), ...Object.values(celle));
+  for (const k of Object.keys(NOMI)) {
+    celle[k].dataset.nome = BREVI[k] + (SIMBOLI[k] ?? "");
+    if (POSIZIONI[k].has(c.codice)) celle[k].style.setProperty("--p", POSIZIONI[k].get(c.codice)); else celle[k].style.setProperty("--p", 0);
+  }
   return [c.codice, { tr, casella, barra, celle, moto: null }];
 }));
 $("intestazione").append(crea("th", { role: "columnheader", scope: "col", textContent: "Provincia" }),
@@ -341,13 +465,51 @@ function sposta(ordine) {
 
 // Sul computer ci stanno quattro colonne: tre fisse, e la quarta cambia con la scelta.
 const FISSE = ["affitto", "tassa_statali", "posti_ogni_100"];
-const classe = (k, attivo) => k === attivo ? "attiva" : FISSE.includes(k) || (k === "borse_ogni_100" && FISSE.includes(attivo)) ? "altra" : "fuori";
+const classe = (k, attivo) => attivo === "punteggio" ? (k === attivo ? "attiva voto" : stato.pesi[k] ? "tema-scelto" + (stato.pesi[k] > 1 ? " molto" : "") : "fuori") : k === attivo ? "attiva" : FISSE.includes(k) || (k === "borse_ogni_100" && FISSE.includes(attivo)) ? "altra" : "fuori";
+
+const elenco = new Intl.ListFormat("it");
+function podio(ordine) {
+  if (ordine[0].punteggio == null) return "Nessun tema conta: scegline almeno uno.";
+  return "In testa: " + ordine.slice(0, 3).map(c => `${c.nome} ${scritto("punteggio", c.punteggio)}`).join(", ") + ".";
+}
+// «* Senza il dato su aria: Cosenza e Siena. Senza il dato su verde e aria: Pesaro e Urbino.»
+function mancanti(ordine) {
+  const gruppi = new Map();
+  for (const c of ordine.filter(c => c.mancano.length)) {
+    const temi = elenco.format(c.mancano.map(k => NOMI[k].toLowerCase()));
+    gruppi.set(temi, [...(gruppi.get(temi) ?? []), c]);
+  }
+  const linea = "La lineetta sotto ogni numero è più lunga quanto più la città è in alto in quel tema.";
+  if (!ordine[0].mancano || ordine[0].punteggio == null) return "";
+  if (!gruppi.size) return linea;
+  return linea + " * " + [...gruppi].map(([temi, citta]) => `Senza il dato su ${temi}: ${citta.map(c => c.nome).join(", ")}.`).join(" ") + " Il punteggio usa gli altri temi.";
+}
+
+// Con dieci colonne non c'è posto per nomi lunghi e simboli: l'unità sta nell'intestazione.
+let vestita = null;
+function vesti(suMisura) {
+  if (vestita === suMisura) return;
+  vestita = suMisura;
+  $("classifica").classList.toggle("per-temi", suMisura);
+  teste.punteggio.textContent = "Punti";
+  for (const k of Object.keys(NOMI)) {
+    teste[k].replaceChildren(...(suMisura ? [BREVI[k], crea("small", { textContent: UNITA[k] })] : [NUMERI[k].colonna]));
+    for (const c of CITTA) righe.get(c.codice).celle[k].textContent = suMisura ? scritto(k, c[k]).replace(" €", "") : scritto(k, c[k]);
+  }
+}
 
 function disegnaClassifica(muovi = true) {
   const attivo = stato.numero, m = NUMERI[attivo], ordine = ordinate(attivo, stato.inverso);
-  const massimo = Math.max(...CITTA.map(c => c[attivo]));
-  $("spiega").textContent = m.spiega;
-  const posto = chiavi.indexOf(attivo);      // quattro per riga sul computer, due sul telefono
+  const suMisura = attivo === "punteggio", massimo = m.massimo ?? Math.max(...CITTA.map(c => c[attivo]));
+  vesti(suMisura);
+  $("classifica").style.setProperty("--quanti", Object.values(stato.pesi).filter(Boolean).length);
+  $("misura").hidden = !suMisura;
+  $("per-numero").hidden = suMisura;
+  $("modo").style.setProperty("--qui", suMisura ? 1 : 0);
+  $("spiega").textContent = suMisura ? mancanti(ordine) : m.spiega;
+  if (suMisura) $("podio").textContent = podio(ordine);
+  if (suMisura) for (const c of CITTA) righe.get(c.codice).celle.punteggio.textContent = scritto("punteggio", c.punteggio) + (c.mancano.length ? "*" : "");
+  const posto = daScegliere.indexOf(stato.ultimo ?? attivo);      // quattro per riga sul computer, due sul telefono
   for (const [k, v] of Object.entries({ "--lato4": posto % 4, "--piano4": posto >> 2, "--lato2": posto % 2, "--piano2": posto >> 1 })) $("scelte").style.setProperty(k, v);
   for (const k of chiavi) {
     teste[k].className = classe(k, attivo);
@@ -356,14 +518,21 @@ function disegnaClassifica(muovi = true) {
   }
   for (const c of CITTA) {
     const r = righe.get(c.codice);
-    r.barra.style.transform = `translateX(${100 * c[attivo] / massimo - 100}%)`;
+    r.barra.style.transform = `translateX(${100 * (c[attivo] ?? 0) / massimo - 100}%)`;
     for (const k of chiavi) r.celle[k].className = classe(k, attivo);
   }
   scena.valori(Object.fromEntries(CITTA.map(c => [c.codice, c[attivo]])));
   if (!muovi) { $("righe").append(...ordine.map(c => righe.get(c.codice).tr)); return; }
   sposta(ordine);
   const ultima = ordine.findLast(c => c[attivo] != null);
-  $("annuncio").textContent = `${m.colonna}: prima ${ordine[0].nome}, ${m.scrivi(ordine[0][attivo])}; ultima ${ultima.nome}, ${m.scrivi(ultima[attivo])}.`;
+  $("annuncio").textContent = suMisura ? $("podio").textContent : `${m.colonna}: prima ${ordine[0].nome}, ${m.scrivi(ordine[0][attivo])}; ultima ${ultima.nome}, ${m.scrivi(ultima[attivo])}.`;
+}
+
+// Nell'indirizzo stanno le città scelte e, dopo «~», i dieci pesi: #050+072~1120111011
+function scriviIndirizzo() {
+  const hash = stato.scelte.join("+") + (stato.numero === "punteggio" ? "~" + Object.values(stato.pesi).join("") : "");
+  // Alcune anteprime vietano di toccare l'indirizzo: il confronto deve funzionare lo stesso.
+  try { history.replaceState(null, "", hash ? "#" + hash : location.pathname + location.search); } catch {}
 }
 
 function disegnaVassoio(avviso = "") {
@@ -374,8 +543,7 @@ function disegnaVassoio(avviso = "") {
   if (n) $("scelte-fatte").textContent = stato.scelte.map(c => trova(c).nome).join(", ") + (avviso || (n === 1 ? ". Scegline almeno un'altra." : ""));
   righe.forEach((r, codice) => { r.casella.checked = stato.scelte.includes(codice); });
   scena.evidenzia(stato.scelte);
-  // Alcune anteprime vietano di toccare l'indirizzo: il confronto deve funzionare lo stesso.
-  try { history.replaceState(null, "", n ? "#" + stato.scelte.join("+") : location.pathname + location.search); } catch {}
+  scriviIndirizzo();
 }
 
 function riga(titolo, celle) {
@@ -387,10 +555,12 @@ function disegnaFaccia() {
   $("nomi").style.setProperty("--n", citta.length);
   $("nomi").replaceChildren(...citta.map(c => crea("div", { className: "citta", textContent: c.nome })));
   $("corpo").replaceChildren(
-    ...Object.entries(NUMERI).map(([k, m]) => riga(m.colonna, citta.map(c => {
+    ...Object.entries(NUMERI).filter(([k]) => k !== "punteggio" || stato.numero === k).map(([k, m]) => riga(m.colonna, citta.map(c => {
       // a parità di valore, stessa posizione
       const note = [], con = CITTA.filter(x => x[k] != null);
       if (c[k] != null) note.push(`${1 + con.filter(x => m.verso * (x[k] - c[k]) < 0).length}ª su ${con.length}, ${m.cima}`);
+      if (k === "punteggio" && c.mancano.length) note.push(`Senza ${elenco.format(c.mancano.map(t => NOMI[t].toLowerCase()))}: manca il dato`);
+      if (k === "verde" || k === "aria") note.push(c[k] != null ? `Nel comune di ${c.comuni_trasporti}` : c.comuni_trasporti ? "Nessun dato valido per il 2024" : "L'Istat non rileva Urbino");
       if (k === "affitto") note.push(`${cifre(2).format(c.affitto_mq)} € al m². ${intero.format(c.case_affittate)} case affittate a ${c.comuni_affitto}`);
       if (k === "tassa_statali" && c.tassa_non_statali != null) note.push(`Atenei non statali: ${m.scrivi(c.tassa_non_statali)}`);
       if (k === "posti_ogni_100") note.push(`${intero.format(c.posti)} posti per ${intero.format(c.da_fuori)} studenti`);
@@ -405,8 +575,21 @@ function disegnaFaccia() {
 }
 function apri() { disegnaFaccia(); $("faccia").showModal(); scena.copri(true); $("faccia").scrollTop = 0; }
 
-$("inverti").before(...Object.entries(NUMERI).map(([k, m]) => crea("label", { className: "voce" },
+$("inverti").before(...daScegliere.map(k => [k, NUMERI[k]]).map(([k, m]) => crea("label", { className: "voce" },
   crea("input", { type: "radio", name: "numero", value: k, checked: k === stato.numero }), crea("span", { textContent: m.nome }))));
+
+$("pari").before(...Object.entries(TEMI).map(([gruppo, temi]) => crea("div", {}, crea("h3", { textContent: gruppo }),
+  ...Object.entries(temi).map(([k, nome]) => crea("div", { className: "tema", role: "radiogroup", "aria-label": nome },
+    crea("span", { textContent: nome, "aria-hidden": "true" }),
+    crea("div", { className: "leva peso", id: "peso-" + k }, ...PESI.map((p, i) => crea("label", { className: "voce" },
+      crea("input", { type: "radio", name: "peso-" + k, value: i }), crea("span", { textContent: p })))))))));
+function disegnaPesi() {
+  for (const [k, p] of Object.entries(stato.pesi)) {
+    $("peso-" + k).setAttribute("style", `--n:3;--qui:${p}`);
+    $("peso-" + k).querySelectorAll("input")[p].checked = true;
+  }
+}
+function cambiaPesi() { calcolaPunteggi(); disegnaPesi(); disegnaClassifica(); scriviIndirizzo(); }
 
 const scena = Sfondo($("scena"), {
   testo: document.querySelector(".apertura > div"), luoghi: LUOGHI, viaggi: VIAGGI, citta: CITTA,
@@ -425,8 +608,18 @@ $("righe").addEventListener("pointerover", e => { if (e.pointerType === "mouse")
 $("righe").addEventListener("pointerleave", () => scena.indica(null));
 $("righe").addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) scena.indica(codiceDi(e)); });
 $("righe").addEventListener("focusout", () => scena.indica(null));
+document.fonts?.ready.then(() => dispatchEvent(new Event("resize")));      // col carattere giusto il testo cambia ingombro
 $("faccia").addEventListener("close", () => scena.copri(false));
 $("scelte").addEventListener("change", e => { stato.numero = e.target.value; stato.inverso = false; disegnaClassifica(); });
+$("modo").addEventListener("change", e => {
+  if (e.target.value === "misura") stato.ultimo = stato.numero;
+  stato.numero = e.target.value === "misura" ? "punteggio" : stato.ultimo;
+  stato.inverso = false;
+  disegnaClassifica();
+  scriviIndirizzo();
+});
+$("temi").addEventListener("change", e => { stato.pesi[e.target.name.slice(5)] = Number(e.target.value); cambiaPesi(); });
+$("pari").addEventListener("click", () => { for (const k in stato.pesi) stato.pesi[k] = 1; cambiaPesi(); });
 $("inverti").addEventListener("click", () => { stato.inverso = !stato.inverso; disegnaClassifica(); });
 $("righe").addEventListener("change", e => {
   const codice = e.target.value;
@@ -439,8 +632,17 @@ $("confronta").addEventListener("click", apri);
 $("chiudi").addEventListener("click", () => $("faccia").close());
 $("faccia").addEventListener("click", e => { if (e.target === $("faccia")) $("faccia").close(); });
 
-// Le città scelte stanno nell'indirizzo: copiandolo si condivide il confronto.
-stato.scelte = [...new Set(location.hash.slice(1).split("+"))].filter(trova).slice(0, MASSIMO);
+// Copiando l'indirizzo si condividono confronto e pesi.
+const [cittaScritte, pesiScritti = ""] = location.hash.slice(1).split("~");
+stato.scelte = [...new Set(cittaScritte.split("+"))].filter(trova).slice(0, MASSIMO);
+if (/^[012]{10}$/.test(pesiScritti)) {
+  Object.keys(stato.pesi).forEach((k, i) => { stato.pesi[k] = Number(pesiScritti[i]); });
+  stato.ultimo = stato.numero;
+  stato.numero = "punteggio";
+  $("modo").querySelector("[value=misura]").checked = true;
+  calcolaPunteggi();
+}
+disegnaPesi();
 disegnaClassifica(false);
 disegnaVassoio();
 if (stato.scelte.length >= 2) apri();
