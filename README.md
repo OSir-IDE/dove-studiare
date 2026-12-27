@@ -1,5 +1,7 @@
 # Dove studiare
 
+> **In English:** a website that compares 41 Italian university provinces on rent, fees, grants, student housing and daily life, from official open data. Every number is recalculated by automated tests. The site is in Italian.
+
 Quanto è accessibile studiare fuori casa in Italia, città per città: affitti, tasse, borse di studio, posti letto e trasporti, dai dati aperti di Ministero dell'Università, Agenzia delle entrate e Istat.
 
 **[Apri il sito](https://osir-ide.github.io/dove-studiare/)**
